@@ -59,9 +59,12 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
+  html{background:#f4f1ea;overflow-x:hidden}
+  html[data-theme="dark"]{background:#0c100e}
   body{
     font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-    background:var(--bg);
+    background:#f4f1ea;
+    overflow-x:hidden;
     color:var(--ink);
     line-height:1.65;
     font-size:16.5px;
@@ -73,7 +76,8 @@
   .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
 
   /* ---------- top bar ---------- */
-  header{border-bottom:1px solid var(--line);background:var(--bg)}
+  header{border-bottom:1px solid var(--line);background:transparent;position:relative;z-index:2}
+  .hero,main,.contact{position:relative;z-index:2}
   .bar{display:flex;align-items:stretch;justify-content:space-between;height:58px}
   .brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:.01em;text-decoration:none}
   .brand .mark{width:26px;height:26px;background:var(--green);color:var(--mark-ink);display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.02em;border:1px solid var(--mark-border)}
@@ -276,51 +280,6 @@
   [data-theme="dark"] .theme-toggle .icon-moon{opacity:0;transform:rotate(-100deg) scale(.4)}
   [data-theme="light"] .theme-toggle .icon-sun{opacity:0;transform:rotate(100deg) scale(.4)}
 
-  /* ---------- glow bloom on click (before the theme reveal) ---------- */
-  .theme-toggle{isolation:isolate}
-  .theme-toggle::before,.theme-toggle::after{
-    content:"";position:absolute;inset:0;border-radius:50%;
-    pointer-events:none;opacity:0;z-index:-1;
-  }
-  /* soft radiant halo */
-  .theme-toggle::before{
-    background:radial-gradient(circle,var(--glow-core,transparent) 0%,var(--glow-mid,transparent) 38%,transparent 68%);
-  }
-  /* expanding ring */
-  .theme-toggle::after{border:2px solid var(--glow-ring,transparent)}
-  .theme-toggle.glow-to-light{--glow-core:rgba(255,196,86,.95);--glow-mid:rgba(255,158,44,.45);--glow-ring:rgba(255,176,64,.85);--glow-shadow:rgba(255,166,40,.75)}
-  .theme-toggle.glow-to-dark{--glow-core:rgba(190,255,226,.9);--glow-mid:rgba(62,207,159,.42);--glow-ring:rgba(120,235,195,.8);--glow-shadow:rgba(62,207,159,.7)}
-  .theme-toggle.glowing{animation:toggle-glow .78s cubic-bezier(.22,1,.36,1) both}
-  .theme-toggle.glowing::before{animation:halo-bloom .78s cubic-bezier(.22,1,.36,1) both}
-  .theme-toggle.glowing::after{animation:ring-bloom .78s cubic-bezier(.22,1,.36,1) both}
-  .theme-toggle.glowing .rays{animation:rays-flare .78s cubic-bezier(.22,1,.36,1) both}
-  .theme-toggle.glowing svg{animation:icon-flare .78s ease both}
-  @keyframes toggle-glow{
-    0%{box-shadow:var(--toggle-shadow)}
-    42%{box-shadow:0 0 0 3px var(--glow-ring),0 0 26px 8px var(--glow-shadow),0 0 64px 26px var(--glow-mid)}
-    100%{box-shadow:var(--toggle-shadow)}
-  }
-  @keyframes halo-bloom{
-    0%{opacity:0;transform:scale(.55)}
-    42%{opacity:.95;transform:scale(2.9)}
-    100%{opacity:0;transform:scale(3.6)}
-  }
-  @keyframes ring-bloom{
-    0%{opacity:0;transform:scale(1)}
-    30%{opacity:.85}
-    100%{opacity:0;transform:scale(2.5)}
-  }
-  @keyframes rays-flare{
-    0%{transform:rotate(0deg) scale(1)}
-    42%{transform:rotate(38deg) scale(1.38)}
-    100%{transform:rotate(45deg) scale(1)}
-  }
-  @keyframes icon-flare{
-    0%{filter:drop-shadow(0 0 0 transparent)}
-    42%{filter:drop-shadow(0 0 7px var(--glow-shadow)) brightness(1.25)}
-    100%{filter:drop-shadow(0 0 0 transparent)}
-  }
-
   /* themed inline SVG artwork (presentation attributes -> variables) */
   svg [stroke="#2a3a32"]{stroke:var(--trace)}
   svg [fill="#0c100e"]{fill:var(--bg)}
@@ -334,23 +293,28 @@
   svg [stroke="#d99a3d"]{stroke:var(--amber)}
   svg [fill="#d99a3d"]{fill:var(--amber)}
 
-  /* circular reveal via View Transitions */
-  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-  ::view-transition-old(root){z-index:1}
-  ::view-transition-new(root){z-index:2}
-
-  /* fallback: smooth color cross-fade where View Transitions is unavailable */
-  html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{
-    transition:background-color 1.05s ease,color 1.05s ease,border-color 1.05s ease,fill 1.05s ease,stroke 1.05s ease,box-shadow 1.05s ease !important;
+  /* ---------- expanding dark disc (video technique) ---------- */
+  .theme-disc{
+    position:fixed;top:9px;right:max(16px,calc((100vw - 1120px)/2 + 24px));z-index:1;
+    width:40px;height:40px;border-radius:50%;
+    background:#0c100e;
+    transform:scale(0);transform-origin:center;
+    pointer-events:none;
   }
+  html.disc-anim .theme-disc{transition:transform 1000ms ease-in-out}
+  [data-theme="dark"] .theme-disc{transform:scale(var(--disc-scale,90))}
+  /* content colours melt over the same 1000ms as the disc */
+  *{transition:background-color 1000ms ease-in-out,color 1000ms ease-in-out,border-color 1000ms ease-in-out,fill 1000ms ease-in-out,stroke 1000ms ease-in-out}
   @media (prefers-reduced-motion:reduce){
     .theme-toggle,.theme-toggle .icon-sun,.theme-toggle .icon-moon,.theme-toggle .rays{transition:none}
-    .theme-toggle.glowing,.theme-toggle.glowing::before,.theme-toggle.glowing::after,
-    .theme-toggle.glowing .rays,.theme-toggle.glowing svg{animation:none}
+    html.disc-anim .theme-disc{transition:none}
+    *{transition:none}
   }
 </style>
 </head>
 <body>
+
+<div class="theme-disc" aria-hidden="true"></div>
 
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle light / dark mode">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -811,55 +775,41 @@
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // preload the alternate screenshot so the swap never flashes
   if(shot){var pre=new Image();pre.src=shot.getAttribute('data-light');}
-  function sync(theme){
+  function sync(theme,delayShot){
     btn.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');
     btn.setAttribute('aria-pressed',theme==='light'?'true':'false');
     if(meta)meta.setAttribute('content',theme==='dark'?'#0c100e':'#f4f1ea');
-    if(shot){var src=shot.getAttribute('data-'+theme);if(src&&shot.getAttribute('src')!==src)shot.setAttribute('src',src);}
+    if(shot){var src=shot.getAttribute('data-'+theme);if(src&&shot.getAttribute('src')!==src){if(delayShot){window.setTimeout(function(){shot.setAttribute('src',src);},500);}else{shot.setAttribute('src',src);}}}
   }
-  function apply(theme){
+  function apply(theme,delayShot){
     root.setAttribute('data-theme',theme);
     try{localStorage.setItem('ah-theme',theme);}catch(e){}
-    sync(theme);
+    sync(theme,delayShot);
   }
   sync(root.getAttribute('data-theme')==='light'?'light':'dark');
+  // size the disc so its scaled diameter covers the viewport diagonal from the button
+  function sizeDisc(){
+    var r=btn.getBoundingClientRect();
+    var x=r.left+r.width/2, y=r.top+r.height/2;
+    var end=Math.hypot(Math.max(x,window.innerWidth-x),Math.max(y,window.innerHeight-y));
+    root.style.setProperty('--disc-scale',String(Math.ceil((end*2)/40)+2));
+  }
+  sizeDisc();
+  window.addEventListener('resize',sizeDisc);
+  // enable the disc transition only after first paint so initial theme does not animate
+  requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('disc-anim');});});
   var busy=false;
   btn.addEventListener('click',function(){
     if(busy)return;
     var next=root.getAttribute('data-theme')==='light'?'dark':'light';
     if(reduce){apply(next);return;}
-    // glow first: bloom builds ~330ms to its peak, then the reveal starts
+    // video technique: flipping data-theme scales the dark disc up from the
+    // button to cover the screen (1000ms), or back down into it for light
     busy=true;
-    btn.classList.remove('glowing','glow-to-light','glow-to-dark');
-    void btn.offsetWidth; // restart animation cleanly
-    btn.classList.add('glowing','glow-to-'+next);
-    window.setTimeout(function(){switchTheme(next);},330);
-    window.setTimeout(function(){
-      btn.classList.remove('glowing','glow-to-light','glow-to-dark');
-    },800);
-    window.setTimeout(function(){busy=false;},1480);
+    sizeDisc();
+    apply(next,true);
+    window.setTimeout(function(){busy=false;},1000);
   });
-  function switchTheme(next){
-    if(document.startViewTransition){
-      var r=btn.getBoundingClientRect();
-      var x=r.left+r.width/2, y=r.top+r.height/2;
-      var end=Math.hypot(Math.max(x,window.innerWidth-x),Math.max(y,window.innerHeight-y));
-      var vt=document.startViewTransition(function(){apply(next);});
-      if(vt&&vt.ready){
-        vt.ready.then(function(){
-          // slow melt: the new theme circle grows gently from the button
-          root.animate(
-            {clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},
-            {duration:1100,easing:'cubic-bezier(.45,.05,.25,1)',pseudoElement:'::view-transition-new(root)'}
-          );
-        }).catch(function(){});
-      }
-    }else{
-      root.classList.add('theme-fade');
-      window.setTimeout(function(){root.classList.remove('theme-fade');},1150);
-      apply(next);
-    }
-  }
 })();
 </script>
 </body>
