@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أحمد حسن — مطور ويب</title>
-<meta name="description" content="أبني مواقع وتطبيقات ويب سريعة وعملية للمحلات والشركات الصغيرة في الإسكندرية. لاندنج بيدج، تطبيقات مخصصة، وأدوات ذكاء اصطناعي.">
+<title>Ahmed Hassan — Web Developer</title>
+<meta name="description" content="I build fast, practical websites and web apps for shops and small businesses in Alexandria. Landing pages, custom apps, and AI tools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --green:#0b5e47;
@@ -20,7 +20,7 @@
     --radius:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
   /* header */
@@ -56,8 +56,9 @@
   .card p{color:var(--muted);font-size:16px;margin-bottom:14px}
   .price{font-weight:800;color:var(--green);font-size:18px}
   .price small{color:var(--muted);font-weight:500;font-size:14px}
-  .tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);margin:0 0 12px 6px}
+  .tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);margin:0 6px 12px 0}
   .card .btn{margin-top:16px}
+  .card .links{display:flex;gap:10px;flex-wrap:wrap}
   /* steps */
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:step}
   .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
@@ -77,105 +78,114 @@
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#">أحمد حسن<span>.</span></a>
+    <a class="logo" href="#">Ahmed Hassan<span>.</span></a>
     <nav class="nav-links">
-      <a href="#services">خدماتي</a>
-      <a href="#work">أعمالي</a>
-      <a href="#process">إزاي بنشتغل</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
     </nav>
-    <a class="btn small" href="#contact">تواصل معايا</a>
+    <a class="btn small" href="#contact">Contact me</a>
   </div>
 </header>
 
 <main class="wrap">
 
   <section class="hero">
-    <span class="badge">مطور ويب — الإسكندرية</span>
-    <h1>أبني مواقع وتطبيقات<br>تخلّي <span>شغلك يكبر</span></h1>
-    <p>مواقع سريعة وشكلها نضيف، وتطبيقات ويب عملية للمحلات والعيادات والجيمات والشركات الصغيرة — من الفكرة لحد التسليم في أيام مش أسابيع.</p>
+    <span class="badge">Web developer — Alexandria</span>
+    <h1>I build websites and apps<br>that help <span>your business grow</span></h1>
+    <p>Fast, clean websites and practical web apps for shops, clinics, gyms, and small businesses — from idea to delivery in days, not weeks.</p>
     <div class="hero-cta">
-      <a class="btn" href="#work">شوف أعمالي</a>
-      <a class="btn ghost" href="#contact">اطلب مشروعك</a>
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn ghost" href="#contact">Start a project</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>3</b><span>مشاريع جاهزة وشغالة</span></div>
-      <div class="stat"><b>3–5 أيام</b><span>مدة تسليم اللاندنج بيدج</span></div>
-      <div class="stat"><b>100%</b><span>شغل مخصص ليك، مش قوالب جاهزة</span></div>
+      <div class="stat"><b>3</b><span>live projects, up and running</span></div>
+      <div class="stat"><b>3–5 days</b><span>landing page delivery time</span></div>
+      <div class="stat"><b>100%</b><span>custom-built for you, no templates</span></div>
     </div>
   </section>
 
   <section class="block" id="services">
-    <h2>خدماتي</h2>
-    <p class="sub">أسعار واضحة من الأول، وبتدفع بعد ما تشوف شغلك وتوافق عليه.</p>
+    <h2>Services</h2>
+    <p class="sub">Clear pricing from the start, and you pay after you see the work and approve it.</p>
     <div class="grid">
       <div class="card">
-        <h3>لاندنج بيدج / موقع تعريفي</h3>
-        <p>صفحة أو موقع كامل لمحلك أو عيادتك أو شركتك: خدماتك، صورك، وأزرار تواصل مباشرة (واتساب واتصال).</p>
-        <div class="price">يبدأ من 2,500 ج.م</div>
-        <p style="margin-top:6px">تسليم خلال 3–5 أيام</p>
+        <h3>Landing page / business website</h3>
+        <p>A page or a full website for your shop, clinic, or company: your services, your photos, and direct contact buttons (WhatsApp and call).</p>
+        <div class="price">From EGP 2,500</div>
+        <p style="margin-top:6px">Delivered in 3–5 days</p>
       </div>
       <div class="card">
-        <h3>تطبيق ويب مخصص</h3>
-        <p>نظام حجز، متجر صغير، تراكر للعملاء، أو أي فكرة عندك — أبنيه لك من الصفر على مقاس شغلك.</p>
-        <div class="price">السعر حسب المشروع</div>
-        <p style="margin-top:6px">اسألني والتسعيرة مجانية</p>
+        <h3>Custom web app</h3>
+        <p>A booking system, a small store, a customer tracker, or any idea you have — built from scratch around how your business works.</p>
+        <div class="price">Priced per project</div>
+        <p style="margin-top:6px">Ask me — quotes are free</p>
       </div>
       <div class="card">
-        <h3>أدوات ذكاء اصطناعي وسوشيال ميديا</h3>
-        <p>بوستات وتصاميم إعلانات وأدوات ذكية لمحلك — زي تحليل صور أو ردود تلقائية — تخلّي شغلك أسرع وأرخص.</p>
-        <div class="price">يبدأ من 1,500 ج.م <small>/ شهرياً</small></div>
-        <p style="margin-top:6px">باقة شهرية قابلة للإلغاء أي وقت</p>
+        <h3>AI tools &amp; social media</h3>
+        <p>Posts, ad designs, and smart tools for your business — like photo analysis or automatic replies — that make your work faster and cheaper.</p>
+        <div class="price">From EGP 1,500 <small>/ month</small></div>
+        <p style="margin-top:6px">Monthly plan, cancel any time</p>
       </div>
     </div>
   </section>
 
   <section class="block" id="work">
-    <h2>أعمالي</h2>
-    <p class="sub">مشاريع حقيقية شغالة أونلاين — جرّبها بنفسك من الروابط.</p>
+    <h2>Work</h2>
+    <p class="sub">Real projects, live online — try them yourself from the links.</p>
     <div class="grid">
       <div class="card">
-        <span class="tag">تطبيق ويب</span><span class="tag">عربي</span><span class="tag">أوفلاين</span>
-        <h3>سعراتي</h3>
-        <p>متعقّب سعرات وبروتين بالعربي: تكتب أكلك بالعربي، يحسب سعراتك وبروتينك، ويشتغل من غير إنترنت بعد أول تحميل.</p>
-        <a class="btn ghost small" href="https://saraty.ahmedd-hassanismael.workers.dev" target="_blank" rel="noopener">جرّب التطبيق ←</a>
+        <span class="tag">Android app</span><span class="tag">Arabic-first</span><span class="tag">Offline</span>
+        <h3>Sa3rati</h3>
+        <p>An Arabic-first calorie and protein tracker for Android: type what you ate in plain Egyptian Arabic and it works out the calories and protein, backed by a 17,100-food database. Works fully offline — no account, no internet.</p>
+        <div class="links">
+          <a class="btn ghost small" href="https://github.com/DarkDevill1/Sa3rati" target="_blank" rel="noopener">View on GitHub →</a>
+          <a class="btn ghost small" href="https://saraty.ahmedd-hassanismael.workers.dev" target="_blank" rel="noopener">Try the web version →</a>
+        </div>
       </div>
       <div class="card">
-        <span class="tag">ذكاء اصطناعي</span><span class="tag">تحليل صور</span>
-        <h3>صوّر أكلك</h3>
-        <p>صوّر أكلك بالموبايل والذكاء الاصطناعي يتعرّف على الأكل ويقدّر سعراته وبروتينه، ويسجّله في يومك بضغطة واحدة.</p>
-        <a class="btn ghost small" href="https://darkdevill1.github.io/SpotYourFoodv1.1/" target="_blank" rel="noopener">جرّب التطبيق ←</a>
+        <span class="tag">AI</span><span class="tag">Photo analysis</span>
+        <h3>SpotYourFood</h3>
+        <p>Snap a photo of your meal and AI identifies the food, estimates its calories and protein, and logs it to your day in one tap.</p>
+        <div class="links">
+          <a class="btn ghost small" href="https://darkdevill1.github.io/SpotYourFoodv1.1/" target="_blank" rel="noopener">Try the app →</a>
+          <a class="btn ghost small" href="https://github.com/DarkDevill1/SpotYourFoodv1.1" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
       </div>
       <div class="card">
-        <span class="tag">معالجة صور</span><span class="tag">على جهازك</span>
-        <h3>ترميم الصور القديمة</h3>
-        <p>أداة ترمّم الصور القديمة والباهتة: تصلّح الألوان، تشيل الاصفرار والخدوش، وتوضّح الوشوش — كل ده على جهازك من غير ما الصورة تترفع لأي سيرفر.</p>
+        <span class="tag">Image processing</span><span class="tag">On-device</span>
+        <h3>Old Photo Restoration</h3>
+        <p>A tool that restores old, faded photos: fixes colors, removes yellowing and scratches, and sharpens faces — all on your device, with nothing uploaded to a server.</p>
+        <div class="links">
+          <a class="btn ghost small" href="https://github.com/DarkDevill1/old-photo-restoration" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="block" id="process">
-    <h2>إزاي بنشتغل</h2>
-    <p class="sub">تلات خطوات وبس — من غير تعقيد ومن غير مفاجآت في السعر.</p>
+    <h2>Process</h2>
+    <p class="sub">Three steps, that is it — no complexity and no price surprises.</p>
     <div class="steps">
       <div class="step">
-        <h3>نتفق</h3>
-        <p>تبعت لي فكرة مشروعك أو اللي محتاجه، وأرد عليك بالسعر ومدة التسليم قبل ما نبدأ بأي حاجة.</p>
+        <h3>We agree</h3>
+        <p>Send me your project idea or what you need, and I reply with the price and delivery time before we start anything.</p>
       </div>
       <div class="step">
-        <h3>أبني وأوريك</h3>
-        <p>أبني نسخة تجريبية وتشوفها بنفسك، ونعدّل فيها لحد ما تبقى زي ما انت عايز بالظبط.</p>
+        <h3>I build, you review</h3>
+        <p>I build a working version you can see for yourself, and we adjust it until it is exactly what you want.</p>
       </div>
       <div class="step">
-        <h3>تستلم</h3>
-        <p>تستلم موقعك أو تطبيقك شغال على دومينك، مع شرح بسيط لإدارته — ودعم بعد التسليم لو احتجت أي تعديل.</p>
+        <h3>You receive it</h3>
+        <p>Your website or app goes live on your own domain, with a simple guide to running it — and support after delivery if you need any change.</p>
       </div>
     </div>
   </section>
 
   <section class="block" id="contact">
     <div class="contact-box">
-      <h2>عندك فكرة مشروع؟</h2>
-      <p>ابعت لي تفاصيلها، وهرد عليك بالسعر ومدة التسليم — والاستشارة والتسعيرة مجاناً.</p>
+      <h2>Have a project in mind?</h2>
+      <p>Send me the details and I will reply with the price and delivery time — consultation and quotes are free.</p>
       <a class="btn" href="mailto:ahmedd.hassanismael@gmail.com">ahmedd.hassanismael@gmail.com</a>
     </div>
   </section>
@@ -183,7 +193,7 @@
 </main>
 
 <footer>
-  © 2026 أحمد حسن — bclient.tech
+  © 2026 Ahmed Hassan — bclient.tech
 </footer>
 
 </body>
