@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أحمد حسن — مطور ويب</title>
+<meta name="description" content="أبني مواقع وتطبيقات ويب سريعة وعملية للمحلات والشركات الصغيرة في الإسكندرية. لاندنج بيدج، تطبيقات مخصصة، وأدوات ذكاء اصطناعي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0b5e47;
+    --green-dark:#084a38;
+    --ink:#1c2420;
+    --muted:#5c6b64;
+    --bg:#f6f7f4;
+    --card:#ffffff;
+    --line:#e3e7e2;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  /* header */
+  header{position:sticky;top:0;background:rgba(246,247,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:20px}
+  .logo span{color:var(--green)}
+  .nav-links{display:flex;gap:26px;font-weight:500;color:var(--muted)}
+  .nav-links a:hover{color:var(--green)}
+  .btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:11px 24px;border-radius:12px;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+  .btn:hover{background:var(--green-dark)}
+  .btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+  .btn.ghost:hover{background:#e7f0ec}
+  .btn.small{padding:8px 18px;font-size:15px}
+  @media(max-width:640px){.nav-links{display:none}}
+  /* hero */
+  .hero{padding:72px 0 56px}
+  .badge{display:inline-block;background:#e7f0ec;color:var(--green);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.35;font-weight:800;margin-bottom:14px}
+  h1 span{color:var(--green)}
+  .hero p{font-size:19px;color:var(--muted);max-width:620px;margin-bottom:26px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+  .stat b{display:block;font-size:26px;color:var(--green)}
+  .stat span{color:var(--muted);font-size:15px}
+  /* sections */
+  section.block{padding:56px 0}
+  h2{font-size:28px;font-weight:800;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:28px;max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card h3{font-size:20px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:16px;margin-bottom:14px}
+  .price{font-weight:800;color:var(--green);font-size:18px}
+  .price small{color:var(--muted);font-weight:500;font-size:14px}
+  .tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);margin:0 0 12px 6px}
+  .card .btn{margin-top:16px}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
+  .step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:18px;margin-bottom:14px}
+  .step h3{font-size:18px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+  /* contact */
+  .contact-box{background:var(--green);color:#fff;border-radius:20px;padding:40px 32px;text-align:center}
+  .contact-box h2{color:#fff}
+  .contact-box p{opacity:.9;margin-bottom:24px}
+  .contact-box .btn{background:#fff;color:var(--green)}
+  .contact-box .btn:hover{background:#eaf3ee}
+  footer{padding:28px 0 36px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">أحمد حسن<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#services">خدماتي</a>
+      <a href="#work">أعمالي</a>
+      <a href="#process">إزاي بنشتغل</a>
+    </nav>
+    <a class="btn small" href="#contact">تواصل معايا</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="badge">مطور ويب — الإسكندرية</span>
+    <h1>أبني مواقع وتطبيقات<br>تخلّي <span>شغلك يكبر</span></h1>
+    <p>مواقع سريعة وشكلها نضيف، وتطبيقات ويب عملية للمحلات والعيادات والجيمات والشركات الصغيرة — من الفكرة لحد التسليم في أيام مش أسابيع.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#work">شوف أعمالي</a>
+      <a class="btn ghost" href="#contact">اطلب مشروعك</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>مشاريع جاهزة وشغالة</span></div>
+      <div class="stat"><b>3–5 أيام</b><span>مدة تسليم اللاندنج بيدج</span></div>
+      <div class="stat"><b>100%</b><span>شغل مخصص ليك، مش قوالب جاهزة</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="services">
+    <h2>خدماتي</h2>
+    <p class="sub">أسعار واضحة من الأول، وبتدفع بعد ما تشوف شغلك وتوافق عليه.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>لاندنج بيدج / موقع تعريفي</h3>
+        <p>صفحة أو موقع كامل لمحلك أو عيادتك أو شركتك: خدماتك، صورك، وأزرار تواصل مباشرة (واتساب واتصال).</p>
+        <div class="price">يبدأ من 2,500 ج.م</div>
+        <p style="margin-top:6px">تسليم خلال 3–5 أيام</p>
+      </div>
+      <div class="card">
+        <h3>تطبيق ويب مخصص</h3>
+        <p>نظام حجز، متجر صغير، تراكر للعملاء، أو أي فكرة عندك — أبنيه لك من الصفر على مقاس شغلك.</p>
+        <div class="price">السعر حسب المشروع</div>
+        <p style="margin-top:6px">اسألني والتسعيرة مجانية</p>
+      </div>
+      <div class="card">
+        <h3>أدوات ذكاء اصطناعي وسوشيال ميديا</h3>
+        <p>بوستات وتصاميم إعلانات وأدوات ذكية لمحلك — زي تحليل صور أو ردود تلقائية — تخلّي شغلك أسرع وأرخص.</p>
+        <div class="price">يبدأ من 1,500 ج.م <small>/ شهرياً</small></div>
+        <p style="margin-top:6px">باقة شهرية قابلة للإلغاء أي وقت</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <h2>أعمالي</h2>
+    <p class="sub">مشاريع حقيقية شغالة أونلاين — جرّبها بنفسك من الروابط.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">تطبيق ويب</span><span class="tag">عربي</span><span class="tag">أوفلاين</span>
+        <h3>سعراتي</h3>
+        <p>متعقّب سعرات وبروتين بالعربي: تكتب أكلك بالعربي، يحسب سعراتك وبروتينك، ويشتغل من غير إنترنت بعد أول تحميل.</p>
+        <a class="btn ghost small" href="https://saraty.ahmedd-hassanismael.workers.dev" target="_blank" rel="noopener">جرّب التطبيق ←</a>
+      </div>
+      <div class="card">
+        <span class="tag">ذكاء اصطناعي</span><span class="tag">تحليل صور</span>
+        <h3>صوّر أكلك</h3>
+        <p>صوّر أكلك بالموبايل والذكاء الاصطناعي يتعرّف على الأكل ويقدّر سعراته وبروتينه، ويسجّله في يومك بضغطة واحدة.</p>
+        <a class="btn ghost small" href="https://darkdevill1.github.io/SpotYourFoodv1.1/" target="_blank" rel="noopener">جرّب التطبيق ←</a>
+      </div>
+      <div class="card">
+        <span class="tag">معالجة صور</span><span class="tag">على جهازك</span>
+        <h3>ترميم الصور القديمة</h3>
+        <p>أداة ترمّم الصور القديمة والباهتة: تصلّح الألوان، تشيل الاصفرار والخدوش، وتوضّح الوشوش — كل ده على جهازك من غير ما الصورة تترفع لأي سيرفر.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="process">
+    <h2>إزاي بنشتغل</h2>
+    <p class="sub">تلات خطوات وبس — من غير تعقيد ومن غير مفاجآت في السعر.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>نتفق</h3>
+        <p>تبعت لي فكرة مشروعك أو اللي محتاجه، وأرد عليك بالسعر ومدة التسليم قبل ما نبدأ بأي حاجة.</p>
+      </div>
+      <div class="step">
+        <h3>أبني وأوريك</h3>
+        <p>أبني نسخة تجريبية وتشوفها بنفسك، ونعدّل فيها لحد ما تبقى زي ما انت عايز بالظبط.</p>
+      </div>
+      <div class="step">
+        <h3>تستلم</h3>
+        <p>تستلم موقعك أو تطبيقك شغال على دومينك، مع شرح بسيط لإدارته — ودعم بعد التسليم لو احتجت أي تعديل.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="contact-box">
+      <h2>عندك فكرة مشروع؟</h2>
+      <p>ابعت لي تفاصيلها، وهرد عليك بالسعر ومدة التسليم — والاستشارة والتسعيرة مجاناً.</p>
+      <a class="btn" href="mailto:ahmedd.hassanismael@gmail.com">ahmedd.hassanismael@gmail.com</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 أحمد حسن — bclient.tech
+</footer>
+
+</body>
+</html>
