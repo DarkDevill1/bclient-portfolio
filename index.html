@@ -7,7 +7,7 @@
 <meta name="description" content="Ahmed Hassan builds apps, websites, and embedded systems in Alexandria, Egypt. Android and web apps, ESP32/Arduino microcontrollers, stepper motor control, and practical AI tools.">
 <meta name="theme-color" content="#0c100e">
 <script>
-(function(){try{var t=localStorage.getItem('ah-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+(function(){try{var t=localStorage.getItem('ah-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-disc',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-disc','dark');}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -302,7 +302,7 @@
     pointer-events:none;
   }
   .theme-disc{transition:transform 1000ms ease-in-out;will-change:transform}
-  [data-theme="dark"] .theme-disc{transform:scale(var(--disc-scale,90))}
+  [data-disc="dark"] .theme-disc{transform:scale(var(--disc-scale,90))}
   /* content colours melt over the same 1000ms as the disc */
   </style>
 </head>
@@ -800,7 +800,13 @@
     // button to cover the screen (1000ms), or back down into it for light
     busy=true;
     sizeDisc();
-    apply(next,true);
+    // staged flip: disc moves first, content colours flip only once the
+    // disc mostly covers (to dark) or mostly reveals (to light) the page,
+    // so text never sits light-on-light or dark-on-dark mid-animation
+    root.setAttribute('data-disc',next);
+    sync(next,true);
+    try{localStorage.setItem('ah-theme',next);}catch(e){}
+    window.setTimeout(function(){root.setAttribute('data-theme',next);},next==='dark'?620:380);
     window.setTimeout(function(){busy=false;},1000);
   });
 })();
