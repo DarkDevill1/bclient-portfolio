@@ -7,7 +7,7 @@
 <meta name="description" content="Ahmed Hassan builds apps, websites, and embedded systems in Alexandria, Egypt. Android and web apps, ESP32/Arduino microcontrollers, stepper motor control, and practical AI tools.">
 <meta name="theme-color" content="#0c100e">
 <script>
-(function(){try{var t=localStorage.getItem('ah-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-disc',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-disc','dark');}})();
+(function(){try{var t=localStorage.getItem('ah-theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-disc',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-disc','dark');}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +79,7 @@
   html[data-theme="dark"]{background:#0c100e}
   body{
     font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-    background:#f4f1ea;
+    background:var(--bg);
     overflow-x:hidden;
     color:var(--ink);
     line-height:1.65;
@@ -802,7 +802,7 @@
     var r=btn.getBoundingClientRect();
     var x=r.left+r.width/2, y=r.top+r.height/2;
     var end=Math.hypot(Math.max(x,window.innerWidth-x),Math.max(y,window.innerHeight-y));
-    root.style.setProperty('--disc-scale',String(Math.ceil((end*2)/40)+2));
+    root.style.setProperty('--disc-scale',String(Math.ceil((end*2.8)/40)+2));
   }
   sizeDisc();
   window.addEventListener('resize',sizeDisc);
