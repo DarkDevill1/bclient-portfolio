@@ -276,6 +276,51 @@
   [data-theme="dark"] .theme-toggle .icon-moon{opacity:0;transform:rotate(-100deg) scale(.4)}
   [data-theme="light"] .theme-toggle .icon-sun{opacity:0;transform:rotate(100deg) scale(.4)}
 
+  /* ---------- glow bloom on click (before the theme reveal) ---------- */
+  .theme-toggle{isolation:isolate}
+  .theme-toggle::before,.theme-toggle::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    pointer-events:none;opacity:0;z-index:-1;
+  }
+  /* soft radiant halo */
+  .theme-toggle::before{
+    background:radial-gradient(circle,var(--glow-core,transparent) 0%,var(--glow-mid,transparent) 38%,transparent 68%);
+  }
+  /* expanding ring */
+  .theme-toggle::after{border:2px solid var(--glow-ring,transparent)}
+  .theme-toggle.glow-to-light{--glow-core:rgba(255,196,86,.95);--glow-mid:rgba(255,158,44,.45);--glow-ring:rgba(255,176,64,.85);--glow-shadow:rgba(255,166,40,.75)}
+  .theme-toggle.glow-to-dark{--glow-core:rgba(190,255,226,.9);--glow-mid:rgba(62,207,159,.42);--glow-ring:rgba(120,235,195,.8);--glow-shadow:rgba(62,207,159,.7)}
+  .theme-toggle.glowing{animation:toggle-glow .78s cubic-bezier(.22,1,.36,1) both}
+  .theme-toggle.glowing::before{animation:halo-bloom .78s cubic-bezier(.22,1,.36,1) both}
+  .theme-toggle.glowing::after{animation:ring-bloom .78s cubic-bezier(.22,1,.36,1) both}
+  .theme-toggle.glowing .rays{animation:rays-flare .78s cubic-bezier(.22,1,.36,1) both}
+  .theme-toggle.glowing svg{animation:icon-flare .78s ease both}
+  @keyframes toggle-glow{
+    0%{box-shadow:var(--toggle-shadow)}
+    42%{box-shadow:0 0 0 3px var(--glow-ring),0 0 26px 8px var(--glow-shadow),0 0 64px 26px var(--glow-mid)}
+    100%{box-shadow:var(--toggle-shadow)}
+  }
+  @keyframes halo-bloom{
+    0%{opacity:0;transform:scale(.55)}
+    42%{opacity:.95;transform:scale(2.9)}
+    100%{opacity:0;transform:scale(3.6)}
+  }
+  @keyframes ring-bloom{
+    0%{opacity:0;transform:scale(1)}
+    30%{opacity:.85}
+    100%{opacity:0;transform:scale(2.5)}
+  }
+  @keyframes rays-flare{
+    0%{transform:rotate(0deg) scale(1)}
+    42%{transform:rotate(38deg) scale(1.38)}
+    100%{transform:rotate(45deg) scale(1)}
+  }
+  @keyframes icon-flare{
+    0%{filter:drop-shadow(0 0 0 transparent)}
+    42%{filter:drop-shadow(0 0 7px var(--glow-shadow)) brightness(1.25)}
+    100%{filter:drop-shadow(0 0 0 transparent)}
+  }
+
   /* themed inline SVG artwork (presentation attributes -> variables) */
   svg [stroke="#2a3a32"]{stroke:var(--trace)}
   svg [fill="#0c100e"]{fill:var(--bg)}
@@ -296,10 +341,12 @@
 
   /* fallback: smooth color cross-fade where View Transitions is unavailable */
   html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{
-    transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease,stroke .45s ease,box-shadow .45s ease !important;
+    transition:background-color 1.05s ease,color 1.05s ease,border-color 1.05s ease,fill 1.05s ease,stroke 1.05s ease,box-shadow 1.05s ease !important;
   }
   @media (prefers-reduced-motion:reduce){
     .theme-toggle,.theme-toggle .icon-sun,.theme-toggle .icon-moon,.theme-toggle .rays{transition:none}
+    .theme-toggle.glowing,.theme-toggle.glowing::before,.theme-toggle.glowing::after,
+    .theme-toggle.glowing .rays,.theme-toggle.glowing svg{animation:none}
   }
 </style>
 </head>
@@ -776,29 +823,43 @@
     sync(theme);
   }
   sync(root.getAttribute('data-theme')==='light'?'light':'dark');
+  var busy=false;
   btn.addEventListener('click',function(){
+    if(busy)return;
     var next=root.getAttribute('data-theme')==='light'?'dark':'light';
-    if(document.startViewTransition&&!reduce){
+    if(reduce){apply(next);return;}
+    // glow first: bloom builds ~330ms to its peak, then the reveal starts
+    busy=true;
+    btn.classList.remove('glowing','glow-to-light','glow-to-dark');
+    void btn.offsetWidth; // restart animation cleanly
+    btn.classList.add('glowing','glow-to-'+next);
+    window.setTimeout(function(){switchTheme(next);},330);
+    window.setTimeout(function(){
+      btn.classList.remove('glowing','glow-to-light','glow-to-dark');
+    },800);
+    window.setTimeout(function(){busy=false;},1480);
+  });
+  function switchTheme(next){
+    if(document.startViewTransition){
       var r=btn.getBoundingClientRect();
       var x=r.left+r.width/2, y=r.top+r.height/2;
       var end=Math.hypot(Math.max(x,window.innerWidth-x),Math.max(y,window.innerHeight-y));
       var vt=document.startViewTransition(function(){apply(next);});
       if(vt&&vt.ready){
         vt.ready.then(function(){
+          // slow melt: the new theme circle grows gently from the button
           root.animate(
             {clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},
-            {duration:680,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'}
+            {duration:1100,easing:'cubic-bezier(.45,.05,.25,1)',pseudoElement:'::view-transition-new(root)'}
           );
         }).catch(function(){});
       }
     }else{
-      if(!reduce){
-        root.classList.add('theme-fade');
-        window.setTimeout(function(){root.classList.remove('theme-fade');},520);
-      }
+      root.classList.add('theme-fade');
+      window.setTimeout(function(){root.classList.remove('theme-fade');},1150);
       apply(next);
     }
-  });
+  }
 })();
 </script>
 </body>
