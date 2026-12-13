@@ -3,198 +3,520 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahmed Hassan — Web Developer</title>
-<meta name="description" content="I build fast, practical websites and web apps for shops and small businesses in Alexandria. Landing pages, custom apps, and AI tools.">
+<title>Ahmed Hassan — Software &amp; Hardware Engineer, Alexandria</title>
+<meta name="description" content="Ahmed Hassan builds apps, websites, and embedded systems in Alexandria, Egypt. Android and web apps, ESP32/Arduino microcontrollers, stepper motor control, and practical AI tools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
+    --paper:#f4f1ea;
+    --paper-2:#ece7db;
+    --ink:#161a17;
+    --ink-soft:#3d443f;
+    --muted:#6d7368;
     --green:#0b5e47;
-    --green-dark:#084a38;
-    --ink:#1c2420;
-    --muted:#5c6b64;
-    --bg:#f6f7f4;
-    --card:#ffffff;
-    --line:#e3e7e2;
-    --radius:16px;
+    --green-bright:#0e7a5c;
+    --amber:#c47b12;
+    --line:#d5cfbe;
+    --line-dark:#2c332e;
+    --dark:#101613;
+    --dark-2:#161d19;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-  /* header */
-  header{position:sticky;top:0;background:rgba(246,247,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-weight:800;font-size:20px}
-  .logo span{color:var(--green)}
-  .nav-links{display:flex;gap:26px;font-weight:500;color:var(--muted)}
-  .nav-links a:hover{color:var(--green)}
-  .btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;padding:11px 24px;border-radius:12px;border:0;cursor:pointer;font-size:16px;font-family:inherit}
-  .btn:hover{background:var(--green-dark)}
-  .btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
-  .btn.ghost:hover{background:#e7f0ec}
-  .btn.small{padding:8px 18px;font-size:15px}
-  @media(max-width:640px){.nav-links{display:none}}
-  /* hero */
-  .hero{padding:72px 0 56px}
-  .badge{display:inline-block;background:#e7f0ec;color:var(--green);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
-  h1{font-size:clamp(30px,5vw,46px);line-height:1.35;font-weight:800;margin-bottom:14px}
-  h1 span{color:var(--green)}
-  .hero p{font-size:19px;color:var(--muted);max-width:620px;margin-bottom:26px}
-  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-  .stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
-  .stat b{display:block;font-size:26px;color:var(--green)}
-  .stat span{color:var(--muted);font-size:15px}
-  /* sections */
-  section.block{padding:56px 0}
-  h2{font-size:28px;font-weight:800;margin-bottom:8px}
-  .sub{color:var(--muted);margin-bottom:28px;max-width:640px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-  .card h3{font-size:20px;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:16px;margin-bottom:14px}
-  .price{font-weight:800;color:var(--green);font-size:18px}
-  .price small{color:var(--muted);font-weight:500;font-size:14px}
-  .tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);margin:0 6px 12px 0}
-  .card .btn{margin-top:16px}
-  .card .links{display:flex;gap:10px;flex-wrap:wrap}
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:step}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative}
-  .step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:18px;margin-bottom:14px}
-  .step h3{font-size:18px;margin-bottom:6px}
-  .step p{color:var(--muted);font-size:15px}
-  /* contact */
-  .contact-box{background:var(--green);color:#fff;border-radius:20px;padding:40px 32px;text-align:center}
-  .contact-box h2{color:#fff}
-  .contact-box p{opacity:.9;margin-bottom:24px}
-  .contact-box .btn{background:#fff;color:var(--green)}
-  .contact-box .btn:hover{background:#eaf3ee}
-  footer{padding:28px 0 36px;color:var(--muted);font-size:14px;text-align:center}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    font-size:16.5px;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--green);color:#fff}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+  .disp{font-family:'Space Grotesk',sans-serif}
+
+  /* ---------- top bar ---------- */
+  header{border-bottom:1px solid var(--ink);background:var(--paper)}
+  .bar{display:flex;align-items:stretch;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:.01em;text-decoration:none}
+  .brand .mark{width:26px;height:26px;background:var(--green);color:#f4f1ea;display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.02em}
+  nav{display:flex;align-items:center;gap:28px}
+  nav a{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft)}
+  nav a:hover{color:var(--green)}
+  nav a.cta{border:1px solid var(--ink);padding:7px 14px;color:var(--ink)}
+  nav a.cta:hover{background:var(--ink);color:var(--paper)}
+  @media(max-width:720px){nav a:not(.cta){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 0;border-bottom:1px solid var(--ink);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to right, rgba(22,26,23,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22,26,23,.045) 1px, transparent 1px);
+    background-size:72px 72px;
+    mask-image:linear-gradient(to bottom, black 55%, transparent 100%);
+    -webkit-mask-image:linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+  .hero .wrap{position:relative}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .eyebrow::after{content:"";height:1px;background:var(--line);flex:1}
+  .eyebrow .dot{width:8px;height:8px;background:var(--green);border-radius:50%;flex:none}
+  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(42px,7.2vw,84px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase}
+  h1 .thin{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  h1 .grn{color:var(--green)}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;margin-top:36px;align-items:start}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:28px}}
+  .lede{font-size:19px;line-height:1.7;color:var(--ink-soft);max-width:560px}
+  .lede strong{color:var(--ink);font-weight:600}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border:1px solid var(--ink);transition:background .15s,color .15s}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--green);border-color:var(--green)}
+  .btn.line:hover{background:var(--ink);color:var(--paper)}
+
+  .spec{border:1px solid var(--ink);background:var(--paper)}
+  .spec h3{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:10px 16px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between}
+  .spec h3 span{color:var(--green)}
+  .spec dl{display:grid;grid-template-columns:118px 1fr}
+  .spec dt,.spec dd{padding:9px 16px;border-bottom:1px solid var(--line);font-size:14.5px}
+  .spec dt{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:12px}
+  .spec dd{font-weight:500}
+  .spec dl > :nth-last-child(-n+2){border-bottom:0}
+
+  .ticker{margin-top:56px;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr)}
+  .ticker div{padding:18px 20px 20px;border-left:1px solid var(--line)}
+  .ticker div:first-child{border-left:0;padding-left:0}
+  .ticker b{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;display:block;line-height:1.1}
+  .ticker b em{font-style:normal;color:var(--green)}
+  .ticker span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  @media(max-width:720px){.ticker{grid-template-columns:1fr 1fr}.ticker div{padding-left:16px}.ticker div:nth-child(odd){border-left:0;padding-left:0}}
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0}
+  .sec-head{display:flex;align-items:baseline;gap:18px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:40px}
+  .sec-head .no{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--green);font-weight:500}
+  .sec-head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.6vw,38px);font-weight:700;letter-spacing:-.01em;text-transform:uppercase;line-height:1.1}
+  .sec-head .note{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right}
+  @media(max-width:640px){.sec-head .note{display:none}}
+
+  /* what I do */
+  .duo{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+  @media(max-width:820px){.duo{grid-template-columns:1fr}}
+  .duo > div{padding:34px 34px 28px}
+  .duo > div + div{border-left:1px solid var(--ink)}
+  @media(max-width:820px){.duo > div + div{border-left:0;border-top:1px solid var(--ink)}}
+  .duo .kicker{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+  .duo h3{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;margin-bottom:12px}
+  .duo p{color:var(--ink-soft);font-size:15.5px;margin-bottom:22px}
+  .duo ul{list-style:none}
+  .duo li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+  .duo li span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);text-align:right;padding-top:3px;white-space:nowrap}
+  .duo .hw{background:var(--dark);color:#e9e6da}
+  .duo .hw p{color:#b9beb2}
+  .duo .hw li{border-top-color:var(--line-dark)}
+  .duo .hw li span{color:#8b9284}
+  .duo .hw .kicker{color:#3ecf9f}
+
+  /* work */
+  .case{display:grid;grid-template-columns:64px 1fr 340px;gap:36px;padding:40px 0;border-bottom:1px solid var(--line);align-items:start}
+  .case:first-of-type{padding-top:6px}
+  @media(max-width:920px){.case{grid-template-columns:44px 1fr}.case .visual{grid-column:2}}
+  @media(max-width:560px){.case{grid-template-columns:1fr;gap:14px}.case .visual{grid-column:1}}
+  .case .idx{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);padding-top:8px}
+  .case .idx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:30px;color:var(--ink);font-weight:700;line-height:1}
+  .case h3{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+  .case .kind{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:8px 0 14px}
+  .case p{color:var(--ink-soft);max-width:560px;font-size:16px}
+  .meta{margin-top:20px;border-top:1px solid var(--line);max-width:560px}
+  .meta div{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .meta dt{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  .meta dd{font-weight:500}
+  .case .links{margin-top:20px;display:flex;gap:22px;flex-wrap:wrap}
+  .case .links a{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--green);padding-bottom:2px}
+  .case .links a:hover{color:var(--green)}
+  .visual{border:1px solid var(--ink);background:#fff}
+  .visual img{display:block;width:100%;height:auto}
+  .visual figcaption{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+  .visual.dark{background:var(--dark);color:#e9e6da;padding:26px}
+  .visual.dark .fig-title{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8b9284;margin-bottom:18px;display:flex;justify-content:space-between}
+  .visual.dark ul{list-style:none;font-family:'IBM Plex Mono',monospace;font-size:13px}
+  .visual.dark li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line-dark)}
+  .visual.dark li span{color:#8b9284}
+  .visual.dark li b{font-weight:500;color:#3ecf9f}
+
+  /* stack table */
+  .stack{width:100%;border-collapse:collapse;border:1px solid var(--ink)}
+  .stack th,.stack td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+  .stack tr:last-child th,.stack tr:last-child td{border-bottom:0}
+  .stack th{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;width:220px;padding-top:20px}
+  .stack td{font-size:16px}
+  .stack td b{font-weight:600}
+  .stack .sep{color:var(--green);padding:0 6px}
+  @media(max-width:640px){.stack th{display:block;width:auto;padding-bottom:2px;border-bottom:0}.stack td{display:block;padding-top:2px}}
+
+  /* services */
+  .svc{border-top:2px solid var(--ink)}
+  .svc-row{display:grid;grid-template-columns:56px 1.1fr 1.4fr auto;gap:28px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+  @media(max-width:820px){.svc-row{grid-template-columns:40px 1fr}.svc-row .desc{grid-column:2}.svc-row .price{grid-column:2}}
+  .svc-row .no{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--green)}
+  .svc-row h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;line-height:1.25}
+  .svc-row .desc{color:var(--ink-soft);font-size:15.5px;max-width:480px}
+  .svc-row .price{text-align:right;white-space:nowrap}
+  .svc-row .price b{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;display:block}
+  .svc-row .price span{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  @media(max-width:820px){.svc-row .price{text-align:left}}
+  .svc-note{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);margin-top:18px;letter-spacing:.02em}
+
+  /* process */
+  .proc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink)}
+  @media(max-width:820px){.proc{grid-template-columns:1fr}}
+  .proc > div{padding:28px}
+  .proc > div + div{border-left:1px solid var(--line)}
+  @media(max-width:820px){.proc > div + div{border-left:0;border-top:1px solid var(--line)}}
+  .proc .step-no{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--green);letter-spacing:.12em;margin-bottom:14px}
+  .proc h3{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;margin-bottom:8px}
+  .proc p{color:var(--ink-soft);font-size:15px}
+
+  /* contact / footer */
+  .contact{background:var(--dark);color:#ece9dd;padding:84px 0 0}
+  .contact .eyebrow{color:#3ecf9f}
+  .contact .eyebrow::after{background:var(--line-dark)}
+  .contact h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,5.6vw,60px);font-weight:700;line-height:1.08;text-transform:uppercase;letter-spacing:-.01em;max-width:760px}
+  .contact h2 .grn{color:#3ecf9f}
+  .contact p{color:#b9beb2;max-width:560px;margin-top:20px;font-size:17px}
+  .contact .mail{display:inline-block;margin-top:34px;font-family:'IBM Plex Mono',monospace;font-size:clamp(15px,2.6vw,21px);color:#ece9dd;text-decoration:none;border:1px solid #3a423c;padding:16px 24px}
+  .contact .mail:hover{border-color:#3ecf9f;color:#3ecf9f}
+  .foot{margin-top:72px;border-top:1px solid var(--line-dark);padding:22px 0 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8b9284}
+  .foot a{color:#c9cdc0;text-decoration:none}
+  .foot a:hover{color:#3ecf9f}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap nav">
-    <a class="logo" href="#">Ahmed Hassan<span>.</span></a>
-    <nav class="nav-links">
-      <a href="#services">Services</a>
+  <div class="wrap bar">
+    <a class="brand" href="#"><span class="mark">AH</span> Ahmed Hassan</a>
+    <nav>
       <a href="#work">Work</a>
-      <a href="#process">Process</a>
+      <a href="#stack">Stack</a>
+      <a href="#services">Services</a>
+      <a class="cta" href="#contact">Contact</a>
     </nav>
-    <a class="btn small" href="#contact">Contact me</a>
   </div>
 </header>
 
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span> Ahmed Hassan — Alexandria, Egypt — Software &amp; Hardware</p>
+    <h1>Apps, sites<span class="thin">&amp; machines</span>that <span class="grn">work.</span></h1>
+
+    <div class="hero-grid">
+      <div>
+        <p class="lede">I am an engineering student who builds on both sides of the board: <strong>Android and web apps</strong> people use every day, and the <strong>microcontroller systems</strong> that move real hardware — stepper motors, encoders, and closed-loop control.</p>
+        <div class="hero-actions">
+          <a class="btn solid" href="#work">Selected work</a>
+          <a class="btn line" href="https://github.com/DarkDevill1" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <aside class="spec" aria-label="Profile summary">
+        <h3>Profile <span>AH-2026</span></h3>
+        <dl>
+          <dt>Base</dt><dd>Alexandria, Egypt</dd>
+          <dt>Field</dt><dd>Computer vision &amp; embedded systems</dd>
+          <dt>Builds</dt><dd>Apps · Websites · Robots</dd>
+          <dt>Boards</dt><dd>ESP32 · Arduino</dd>
+          <dt>Status</dt><dd>Open to projects</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="ticker">
+      <div><b>17,100</b><span>Foods in the Sa3rati database</span></div>
+      <div><b>4<em>-joint</em></b><span>Robotic arm, closed-loop PID</span></div>
+      <div><b>5</b><span>Public projects on GitHub</span></div>
+      <div><b>100<em>%</em></b><span>Offline-capable, no accounts</span></div>
+    </div>
+  </div>
+</div>
+
 <main class="wrap">
 
-  <section class="hero">
-    <span class="badge">Web developer — Alexandria</span>
-    <h1>I build websites and apps<br>that help <span>your business grow</span></h1>
-    <p>Fast, clean websites and practical web apps for shops, clinics, gyms, and small businesses — from idea to delivery in days, not weeks.</p>
-    <div class="hero-cta">
-      <a class="btn" href="#work">See my work</a>
-      <a class="btn ghost" href="#contact">Start a project</a>
+  <section id="what">
+    <div class="sec-head">
+      <span class="no">01</span>
+      <h2>What I do</h2>
+      <span class="note">Two disciplines,<br>one workbench</span>
     </div>
-    <div class="stats">
-      <div class="stat"><b>3</b><span>live projects, up and running</span></div>
-      <div class="stat"><b>3–5 days</b><span>landing page delivery time</span></div>
-      <div class="stat"><b>100%</b><span>custom-built for you, no templates</span></div>
-    </div>
-  </section>
 
-  <section class="block" id="services">
-    <h2>Services</h2>
-    <p class="sub">Clear pricing from the start, and you pay after you see the work and approve it.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Landing page / business website</h3>
-        <p>A page or a full website for your shop, clinic, or company: your services, your photos, and direct contact buttons (WhatsApp and call).</p>
-        <div class="price">From EGP 2,500</div>
-        <p style="margin-top:6px">Delivered in 3–5 days</p>
+    <div class="duo">
+      <div>
+        <p class="kicker">A — Software</p>
+        <h3>Apps &amp; websites</h3>
+        <p>Products that ship and stay fast: installable Android apps, web apps with real databases behind them, and business sites that load instantly and convert visitors into calls.</p>
+        <ul>
+          <li>Android apps <span>Capacitor · SQLite</span></li>
+          <li>Web apps &amp; dashboards <span>TypeScript · Python</span></li>
+          <li>AI-powered tools <span>Vision · Photo analysis</span></li>
+          <li>Business websites <span>Landing pages · Stores</span></li>
+        </ul>
       </div>
-      <div class="card">
-        <h3>Custom web app</h3>
-        <p>A booking system, a small store, a customer tracker, or any idea you have — built from scratch around how your business works.</p>
-        <div class="price">Priced per project</div>
-        <p style="margin-top:6px">Ask me — quotes are free</p>
-      </div>
-      <div class="card">
-        <h3>AI tools &amp; social media</h3>
-        <p>Posts, ad designs, and smart tools for your business — like photo analysis or automatic replies — that make your work faster and cheaper.</p>
-        <div class="price">From EGP 1,500 <small>/ month</small></div>
-        <p style="margin-top:6px">Monthly plan, cancel any time</p>
+      <div class="hw">
+        <p class="kicker">B — Hardware</p>
+        <h3>Embedded &amp; motion</h3>
+        <p>Firmware and electronics for things that move: microcontroller programming, motor drive, position feedback, and control loops tuned on real hardware, not just in simulation.</p>
+        <ul>
+          <li>Microcontrollers <span>ESP32 · Arduino</span></li>
+          <li>Stepper drive <span>DRV8825 · Microstepping</span></li>
+          <li>Feedback &amp; sensing <span>Encoders · Sensors</span></li>
+          <li>Control <span>PID · Homing · Ramps</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="block" id="work">
-    <h2>Work</h2>
-    <p class="sub">Real projects, live online — try them yourself from the links.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="tag">Android app</span><span class="tag">Arabic-first</span><span class="tag">Offline</span>
+  <section id="work" style="padding-top:8px">
+    <div class="sec-head">
+      <span class="no">02</span>
+      <h2>Selected work</h2>
+      <span class="note">Live links &amp;<br>source code</span>
+    </div>
+
+    <article class="case">
+      <div class="idx"><b>01</b>2026</div>
+      <div>
         <h3>Sa3rati</h3>
-        <p>An Arabic-first calorie and protein tracker for Android: type what you ate in plain Egyptian Arabic and it works out the calories and protein, backed by a 17,100-food database. Works fully offline — no account, no internet.</p>
+        <p class="kind">Android app — Nutrition — Offline-first</p>
+        <p>An Arabic-first calorie and protein tracker. You type what you ate the way you would say it — Egyptian dialect, mixed units, whole meals in one sentence — and it parses the sentence against a 17,100-food database with 72,000+ aliases, then logs calories and protein against your daily target. No account, no internet, no tracking: the database ships inside the app.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Design, database, parser, Android build</dd></div>
+          <div><dt>Stack</dt><dd>Capacitor · TypeScript · SQLite</dd></div>
+          <div><dt>Result</dt><dd>Signed APK, 120/120 tests passing, ~1 ms search</dd></div>
+        </dl>
         <div class="links">
-          <a class="btn ghost small" href="https://github.com/DarkDevill1/Sa3rati" target="_blank" rel="noopener">View on GitHub →</a>
-          <a class="btn ghost small" href="https://saraty.ahmedd-hassanismael.workers.dev" target="_blank" rel="noopener">Try the web version →</a>
+          <a href="https://github.com/DarkDevill1/Sa3rati" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a href="https://saraty.ahmedd-hassanismael.workers.dev" target="_blank" rel="noopener">Web version ↗</a>
         </div>
       </div>
-      <div class="card">
-        <span class="tag">AI</span><span class="tag">Photo analysis</span>
+      <figure class="visual">
+        <img src="https://raw.githubusercontent.com/DarkDevill1/Sa3rati/main/screenshots/today-light.png" alt="Sa3rati app showing today's calories and protein rings with logged meals" loading="lazy" width="780" height="1688">
+        <figcaption><span>Fig. 01 — Day view</span><span>1,276 / 2,000 kcal</span></figcaption>
+      </figure>
+    </article>
+
+    <article class="case">
+      <div class="idx"><b>02</b>2025—26</div>
+      <div>
+        <h3>4-Joint Robotic Arm</h3>
+        <p class="kind">Embedded systems — Motion control — University project</p>
+        <p>A four-axis arm driven by stepper motors under an ESP32. Each joint runs a DRV8825 driver with microstepping and acceleration ramps, while 600 pulse-per-revolution encoders report true position back to the controller. The control loop closes with PID and a homing routine, so the arm knows where it is — and can prove it.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Control design, firmware, report &amp; presentation</dd></div>
+          <div><dt>Stack</dt><dd>ESP32 · DRV8825 · Quadrature encoders</dd></div>
+          <div><dt>Result</dt><dd>Closed-loop positioning, 0.15° encoder resolution</dd></div>
+        </dl>
+        <div class="links">
+          <a href="https://github.com/DarkDevill1/robotic-arm" target="_blank" rel="noopener">Project on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="visual dark" aria-label="Robotic arm specification">
+        <p class="fig-title"><span>Fig. 02 — Arm spec</span><span>Rev. PID</span></p>
+        <ul>
+          <li>Joints <b>4 axes</b></li>
+          <li>Controller <span>ESP32</span></li>
+          <li>Drivers <span>DRV8825 ×4</span></li>
+          <li>Encoders <span>600 P/R ×4</span></li>
+          <li>Counts / rev <span>2,400</span></li>
+          <li>Control <span>PID + homing</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="idx"><b>03</b>2026</div>
+      <div>
         <h3>SpotYourFood</h3>
-        <p>Snap a photo of your meal and AI identifies the food, estimates its calories and protein, and logs it to your day in one tap.</p>
+        <p class="kind">Web app — Computer vision — AI</p>
+        <p>Point your camera at a meal. A vision model identifies the food, estimates portion weight, calories, and protein, and you confirm or adjust the grams before it lands in your day log — every number stays editable, nothing is a black box.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Product, front end, AI integration</dd></div>
+          <div><dt>Stack</dt><dd>JavaScript · Gemini Vision · PWA</dd></div>
+          <div><dt>Result</dt><dd>Live on GitHub Pages, installable</dd></div>
+        </dl>
         <div class="links">
-          <a class="btn ghost small" href="https://darkdevill1.github.io/SpotYourFoodv1.1/" target="_blank" rel="noopener">Try the app →</a>
-          <a class="btn ghost small" href="https://github.com/DarkDevill1/SpotYourFoodv1.1" target="_blank" rel="noopener">View on GitHub →</a>
+          <a href="https://darkdevill1.github.io/SpotYourFoodv1.1/" target="_blank" rel="noopener">Try the app ↗</a>
+          <a href="https://github.com/DarkDevill1/SpotYourFoodv1.1" target="_blank" rel="noopener">Source on GitHub ↗</a>
         </div>
       </div>
-      <div class="card">
-        <span class="tag">Image processing</span><span class="tag">On-device</span>
+      <div class="visual dark" aria-label="SpotYourFood pipeline">
+        <p class="fig-title"><span>Fig. 03 — Pipeline</span><span>Photo → Log</span></p>
+        <ul>
+          <li>Input <b>Meal photo</b></li>
+          <li>Detect <span>Food + portion</span></li>
+          <li>Estimate <span>kcal · protein</span></li>
+          <li>Review <span>Grams editable</span></li>
+          <li>Output <span>Day log entry</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="idx"><b>04</b>2025</div>
+      <div>
         <h3>Old Photo Restoration</h3>
-        <p>A tool that restores old, faded photos: fixes colors, removes yellowing and scratches, and sharpens faces — all on your device, with nothing uploaded to a server.</p>
+        <p class="kind">Web app — Image processing — On-device</p>
+        <p>Restores faded family photos in the browser: color correction, yellowing and scratch reduction, face sharpening, with a before/after slider. Everything runs on the device — photos are never uploaded anywhere.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Design and image pipeline</dd></div>
+          <div><dt>Stack</dt><dd>JavaScript · Canvas · Client-side only</dd></div>
+          <div><dt>Result</dt><dd>Zero-server tool, instant download</dd></div>
+        </dl>
         <div class="links">
-          <a class="btn ghost small" href="https://github.com/DarkDevill1/old-photo-restoration" target="_blank" rel="noopener">View on GitHub →</a>
+          <a href="https://github.com/DarkDevill1/old-photo-restoration" target="_blank" rel="noopener">Source on GitHub ↗</a>
         </div>
       </div>
-    </div>
+      <div class="visual dark" aria-label="Restoration pipeline">
+        <p class="fig-title"><span>Fig. 04 — Restore</span><span>On-device</span></p>
+        <ul>
+          <li>Fade <b>Corrected</b></li>
+          <li>Sepia cast <span>Removed</span></li>
+          <li>Scratches <span>Reduced</span></li>
+          <li>Faces <span>Sharpened</span></li>
+          <li>Uploads <span>None</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="idx"><b>05</b>2026</div>
+      <div>
+        <h3>bclient.tech</h3>
+        <p class="kind">Website — Infrastructure — This page</p>
+        <p>The site you are reading: a single hand-built page on my own domain, served from Cloudflare's edge with custom email routing behind it. No page builder, no template — the same way I would build yours.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Design, build, DNS, email setup</dd></div>
+          <div><dt>Stack</dt><dd>HTML/CSS · Cloudflare Workers · Email Routing</dd></div>
+          <div><dt>Result</dt><dd>Live domain + ahmed.hassan@bclient.tech</dd></div>
+        </dl>
+        <div class="links">
+          <a href="https://github.com/DarkDevill1/bclient-portfolio" target="_blank" rel="noopener">Source on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="visual dark" aria-label="Site specification">
+        <p class="fig-title"><span>Fig. 05 — This site</span><span>Live</span></p>
+        <ul>
+          <li>Pages <b>1 file</b></li>
+          <li>Frameworks <span>None</span></li>
+          <li>Hosting <span>Cloudflare edge</span></li>
+          <li>Email <span>Custom domain</span></li>
+          <li>Load <span>Instant</span></li>
+        </ul>
+      </div>
+    </article>
   </section>
 
-  <section class="block" id="process">
-    <h2>Process</h2>
-    <p class="sub">Three steps, that is it — no complexity and no price surprises.</p>
-    <div class="steps">
-      <div class="step">
+  <section id="stack" style="padding-top:8px">
+    <div class="sec-head">
+      <span class="no">03</span>
+      <h2>Stack</h2>
+      <span class="note">Tools I actually<br>ship with</span>
+    </div>
+    <table class="stack">
+      <tr>
+        <th scope="row">Languages</th>
+        <td><b>Python</b><span class="sep">/</span><b>TypeScript</b><span class="sep">/</span><b>JavaScript</b><span class="sep">/</span><b>C/C++</b> for embedded</td>
+      </tr>
+      <tr>
+        <th scope="row">Platforms</th>
+        <td><b>Android</b> via Capacitor<span class="sep">/</span><b>ESP32</b><span class="sep">/</span><b>Arduino</b><span class="sep">/</span>Web (PWA)</td>
+      </tr>
+      <tr>
+        <th scope="row">Data &amp; vision</th>
+        <td><b>SQLite</b><span class="sep">/</span><b>OpenCV</b><span class="sep">/</span>Camera geometry &amp; stereo vision<span class="sep">/</span>AI vision APIs</td>
+      </tr>
+      <tr>
+        <th scope="row">Hardware</th>
+        <td>Stepper motors<span class="sep">/</span><b>DRV8825</b> drivers<span class="sep">/</span>Quadrature encoders<span class="sep">/</span>Sensors<span class="sep">/</span>PID control</td>
+      </tr>
+      <tr>
+        <th scope="row">Workflow</th>
+        <td><b>Git &amp; GitHub</b><span class="sep">/</span><b>Cloudflare</b> (Workers, DNS, email)<span class="sep">/</span>Automated tests</td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="services" style="padding-top:8px">
+    <div class="sec-head">
+      <span class="no">04</span>
+      <h2>Services</h2>
+      <span class="note">Clear pricing,<br>agreed up front</span>
+    </div>
+
+    <div class="svc">
+      <div class="svc-row">
+        <span class="no">S.01</span>
+        <h3>Landing page / business website</h3>
+        <p class="desc">A page or full website for your shop, clinic, or company: services, photos, and direct WhatsApp and call buttons — on your own domain.</p>
+        <div class="price"><b>From EGP 2,500</b><span>Delivered in 3–5 days</span></div>
+      </div>
+      <div class="svc-row">
+        <span class="no">S.02</span>
+        <h3>Custom app — web, Android, or hardware</h3>
+        <p class="desc">A booking system, a small store, a customer tracker, or a device with a microcontroller at its core. Built from scratch around how you actually work.</p>
+        <div class="price"><b>Priced per project</b><span>Quotes are free</span></div>
+      </div>
+      <div class="svc-row">
+        <span class="no">S.03</span>
+        <h3>AI tools &amp; social media</h3>
+        <p class="desc">Posts, ad designs, and smart tools for your business — photo analysis, automatic replies — that make the work faster and cheaper.</p>
+        <div class="price"><b>From EGP 1,500 / mo</b><span>Cancel any time</span></div>
+      </div>
+    </div>
+    <p class="svc-note">You see a working version and approve it before final payment. No templates, no price surprises.</p>
+
+    <div class="proc" style="margin-top:44px">
+      <div>
+        <p class="step-no">STEP 01</p>
         <h3>We agree</h3>
-        <p>Send me your project idea or what you need, and I reply with the price and delivery time before we start anything.</p>
+        <p>Send the idea. You get a price and a delivery date before anything starts.</p>
       </div>
-      <div class="step">
+      <div>
+        <p class="step-no">STEP 02</p>
         <h3>I build, you review</h3>
-        <p>I build a working version you can see for yourself, and we adjust it until it is exactly what you want.</p>
+        <p>A working version you can open and test yourself, adjusted until it fits.</p>
       </div>
-      <div class="step">
+      <div>
+        <p class="step-no">STEP 03</p>
         <h3>You receive it</h3>
-        <p>Your website or app goes live on your own domain, with a simple guide to running it — and support after delivery if you need any change.</p>
+        <p>Live on your domain or device, with a simple guide and support after delivery.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="contact">
-    <div class="contact-box">
-      <h2>Have a project in mind?</h2>
-      <p>Send me the details and I will reply with the price and delivery time — consultation and quotes are free.</p>
-      <a class="btn" href="mailto:ahmed.hassan@bclient.tech">ahmed.hassan@bclient.tech</a>
     </div>
   </section>
 
 </main>
 
-<footer>
-  © 2026 Ahmed Hassan — bclient.tech
-</footer>
+<div class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span> 05 — Contact</p>
+    <h2>Have something<br>to <span class="grn">build?</span></h2>
+    <p>An app, a website, or a machine that needs a brain. Send the details and I will reply with a price and a delivery time — consultation and quotes are free.</p>
+    <a class="mail" href="mailto:ahmed.hassan@bclient.tech">ahmed.hassan@bclient.tech →</a>
+
+    <div class="foot">
+      <span>© 2026 Ahmed Hassan — Alexandria, Egypt</span>
+      <span>
+        <a href="https://github.com/DarkDevill1" target="_blank" rel="noopener">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="https://bclient.tech">bclient.tech</a>
+      </span>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
