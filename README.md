@@ -3,7 +3,7 @@
 Personal portfolio page (Arabic, RTL) — services, selected projects
 (Sa3rati, SpotYourFood, Old Photo Restoration), and contact.
 
-🌐 Live: [bclient.tech](https://bclient.tech)
+🌐 Live: [ahmed.bclient.tech](https://ahmed.bclient.tech)
 
 ## ▶️ Run it
 
