@@ -301,16 +301,11 @@
     transform:scale(0);transform-origin:center;
     pointer-events:none;
   }
-  html.disc-anim .theme-disc{transition:transform 1000ms ease-in-out}
+  .theme-disc{transition:transform 1000ms ease-in-out}
   [data-theme="dark"] .theme-disc{transform:scale(var(--disc-scale,90))}
   /* content colours melt over the same 1000ms as the disc */
   *{transition:background-color 1000ms ease-in-out,color 1000ms ease-in-out,border-color 1000ms ease-in-out,fill 1000ms ease-in-out,stroke 1000ms ease-in-out}
-  @media (prefers-reduced-motion:reduce){
-    .theme-toggle,.theme-toggle .icon-sun,.theme-toggle .icon-moon,.theme-toggle .rays{transition:none}
-    html.disc-anim .theme-disc{transition:none}
-    *{transition:none}
-  }
-</style>
+  </style>
 </head>
 <body>
 
@@ -802,7 +797,6 @@
   btn.addEventListener('click',function(){
     if(busy)return;
     var next=root.getAttribute('data-theme')==='light'?'dark':'light';
-    if(reduce){apply(next);return;}
     // video technique: flipping data-theme scales the dark disc up from the
     // button to cover the screen (1000ms), or back down into it for light
     busy=true;
