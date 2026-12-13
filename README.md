@@ -1,7 +1,7 @@
 # Ahmed Hassan — Portfolio
 
 Personal portfolio page (Arabic, RTL) — services, selected projects
-(سعراتي, صوّر أكلك, ترميم الصور القديمة), and contact.
+(Sa3rati, SpotYourFood, Old Photo Restoration), and contact.
 
 🌐 Live: [bclient.tech](https://bclient.tech)
 
