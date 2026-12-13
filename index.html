@@ -13,6 +13,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  @property --bg{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --bg-2{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --panel{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --panel-2{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --ink{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --ink-soft{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --muted{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --mint{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --amber{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --line{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --line-soft{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --on-accent{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --trace{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --mark-border{syntax:"<color>";inherits:true;initial-value:#000}
+  @property --mark-ink{syntax:"<color>";inherits:true;initial-value:#000}
+  :root{transition:--bg 900ms ease-in-out,--bg-2 900ms ease-in-out,--panel 900ms ease-in-out,--panel-2 900ms ease-in-out,--ink 900ms ease-in-out,--ink-soft 900ms ease-in-out,--muted 900ms ease-in-out,--mint 900ms ease-in-out,--amber 900ms ease-in-out,--line 900ms ease-in-out,--line-soft 900ms ease-in-out,--on-accent 900ms ease-in-out,--trace 900ms ease-in-out,--mark-border 900ms ease-in-out,--mark-ink 900ms ease-in-out}
   :root,[data-theme="dark"]{
     color-scheme:dark;
     --bg:#0c100e;
@@ -806,7 +822,7 @@
     root.setAttribute('data-disc',next);
     sync(next,true);
     try{localStorage.setItem('ah-theme',next);}catch(e){}
-    window.setTimeout(function(){root.setAttribute('data-theme',next);},next==='dark'?620:380);
+    root.setAttribute('data-theme',next);
     window.setTimeout(function(){busy=false;},1000);
   });
 })();
