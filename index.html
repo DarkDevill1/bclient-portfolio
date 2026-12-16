@@ -41,6 +41,8 @@ a{color:inherit}
 @media(max-width:640px){.strip{margin:0 -20px;padding:16px 76px 12px 20px}}
 section,.contact{scroll-margin-top:84px}
 .strip .red{color:var(--accent)}
+.strip .open-projects{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:6px 2px;margin:-6px -2px;cursor:pointer;color:var(--accent);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;transition:color .15s,text-decoration-color .15s}
+.strip .open-projects:hover,.strip .open-projects:focus-visible{color:var(--ink);text-decoration-color:var(--accent);outline:none}
 
 
 /* ---- hero: Swiss scale, editorial voices ---- */
@@ -154,7 +156,7 @@ footer a:hover{color:var(--accent)}
 footer .foot-links{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 footer .mail-link{display:inline-flex;align-items:center;gap:8px;text-transform:none;letter-spacing:.02em;font-size:13px}
 footer .mail-link svg{width:17px;height:17px;flex:none}
-.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(18,14,10,.74);display:grid;place-items:center;padding:20px}
+.modal-backdrop{position:fixed;inset:0;z-index:300;background:rgba(18,14,10,.74);display:grid;place-items:center;padding:20px}
 .modal-backdrop[hidden]{display:none}
 .modal{width:min(980px,100%);max-height:92dvh;overflow:auto;background:var(--bg);color:var(--ink);border:2px solid var(--ink);box-shadow:14px 14px 0 rgba(0,0,0,.28);position:relative;padding:clamp(28px,5vw,56px)}
 .modal-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--rule);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
@@ -181,7 +183,8 @@ footer .mail-link svg{width:17px;height:17px;flex:none}
 .form-status a{text-decoration:underline;text-underline-offset:3px}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 @media(max-width:760px){.modal-grid{grid-template-columns:1fr}.modal-intro p{max-width:none}}
-@media(max-width:520px){.form-row{grid-template-columns:1fr}.modal-backdrop{padding:10px}.modal{padding:30px 22px}.field textarea{min-height:96px}}
+@media(max-width:760px){.modal-backdrop{padding:0;place-items:stretch}.modal{width:100%;height:100dvh;max-height:100dvh;border:0;box-shadow:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:64px 22px 36px}.modal-intro h3{font-size:36px}.modal-intro p{margin-top:12px}}
+@media(max-width:520px){.form-row{grid-template-columns:1fr}.field textarea{min-height:96px}}
 
 /* ---- toggle + expanding disc (kept mechanism) ---- */
 .theme-disc{position:fixed;top:7px;right:max(16px,calc((100vw - 1240px)/2 + 32px));z-index:1;width:40px;height:40px;border-radius:50%;background:var(--disc);transform:scale(0);transform-origin:center;pointer-events:none;transition:transform 1000ms ease-in-out;will-change:transform}
@@ -205,7 +208,7 @@ footer .mail-link svg{width:17px;height:17px;flex:none}
 
 <div class="grid">
 <header class="strip smallcaps">
-  <span>Ahmed Hassan</span><span class="red">Open to Projects</span>
+  <span>Ahmed Hassan</span><button class="red open-projects" id="contactOpenHeader" type="button" aria-haspopup="dialog" aria-controls="contactModal">Open to Projects</button>
 </header>
 
 <div class="hero">
@@ -323,12 +326,13 @@ btn.addEventListener('click',function(){if(busy)return;var next=root.getAttribut
 
 <script>
 (function(){
-var backdrop=document.getElementById('contactBackdrop'),openBtn=document.getElementById('contactOpen'),
+var backdrop=document.getElementById('contactBackdrop'),openBtn=document.getElementById('contactOpen'),openHeader=document.getElementById('contactOpenHeader'),
 closeBtn=document.getElementById('contactClose'),form=document.getElementById('contactForm'),
 status=document.getElementById('cf-status'),submitBtn=document.getElementById('cf-submit'),lastFocus=null;
+document.body.appendChild(backdrop); /* escape .grid stacking context so modal covers theme toggle */
 function open(){lastFocus=document.activeElement;backdrop.hidden=false;document.body.style.overflow='hidden';document.getElementById('cf-first').focus();}
 function close(){backdrop.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
-openBtn.addEventListener('click',open);
+openBtn.addEventListener('click',open);if(openHeader)openHeader.addEventListener('click',open);
 closeBtn.addEventListener('click',close);
 backdrop.addEventListener('click',function(e){if(e.target===backdrop)close();});
 document.addEventListener('keydown',function(e){
@@ -351,19 +355,23 @@ form.addEventListener('submit',function(e){
   var d={name:(val('cf-first')+' '+val('cf-last')).trim(),email:val('cf-email'),topic:val('cf-topic'),message:val('cf-message')};
   if(form.querySelector('[name="_honey"]').value)return; /* honeypot: silently drop bots */
   submitBtn.disabled=true;submitBtn.textContent='Sending…';status.className='form-status';status.textContent='';
-  fetch('https://formsubmit.co/ajax/ahmed.hassan@bclient.tech',{
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+  fetch('/api/contact',{
     method:'POST',
     headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({name:d.name,email:d.email,topic:d.topic,message:d.message,
-      _subject:'['+d.topic+'] Portfolio message from '+d.name,_template:'table'})
+    signal:ctrl?ctrl.signal:undefined,
+    body:JSON.stringify({name:d.name,email:d.email,topic:d.topic,message:d.message})
   }).then(function(r){
     return r.json().catch(function(){return {};}).then(function(j){
       if(!r.ok||!(j.success===true||j.success==='true'))throw new Error('send failed');
     });
   }).then(function(){
+    if(timer)clearTimeout(timer);
     status.className='form-status ok';status.textContent='Message sent. I will reply by email.';
     form.reset();
   }).catch(function(){
+    if(timer)clearTimeout(timer);
     status.className='form-status err';
     status.innerHTML='Could not send from here. <a href="'+mailtoHref(d)+'">Send it via your email app instead</a> — it is already filled in.';
   }).then(function(){
