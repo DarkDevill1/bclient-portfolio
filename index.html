@@ -147,6 +147,42 @@ footer{margin-top:72px;border-top:1px solid var(--soft);padding:20px 0 34px;disp
 footer a{text-decoration:none}
 footer a:hover{color:var(--accent)}
 
+
+/* ---- contact form modal ---- */
+.contact-open{margin-top:36px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:17px 32px;border:2px solid var(--accent);background:var(--accent);color:#f3ecdd;cursor:pointer}
+.contact-open:hover{background:transparent;color:var(--accent)}
+footer .foot-links{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+footer .mail-link{display:inline-flex;align-items:center;gap:8px;text-transform:none;letter-spacing:.02em;font-size:13px}
+footer .mail-link svg{width:17px;height:17px;flex:none}
+.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(18,14,10,.74);display:grid;place-items:center;padding:20px}
+.modal-backdrop[hidden]{display:none}
+.modal{width:min(980px,100%);max-height:92dvh;overflow:auto;background:var(--bg);color:var(--ink);border:2px solid var(--ink);box-shadow:14px 14px 0 rgba(0,0,0,.28);position:relative;padding:clamp(28px,5vw,56px)}
+.modal-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--rule);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.modal-close:hover{border-color:var(--accent);color:var(--accent)}
+.modal-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,64px)}
+.modal-intro .lbl{color:var(--accent);margin-bottom:20px}
+.modal-intro h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(38px,5vw,58px);line-height:1.02;letter-spacing:-.02em}
+.modal-intro h3 em{font-style:italic;color:var(--accent)}
+.modal-intro p{margin-top:22px;color:var(--soft);max-width:340px}
+.contact-form{display:grid;gap:18px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:8px}
+.field label{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:16.5px;line-height:1.45;color:var(--ink);background:color-mix(in srgb,var(--bg) 86%,var(--ink));border:1px solid var(--rule);border-radius:0;padding:13px 15px;appearance:none}
+.field textarea{min-height:132px;resize:vertical}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 22px) 55%,calc(100% - 15px) 55%;background-size:7px 7px;background-repeat:no-repeat;padding-right:42px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.form-submit{justify-self:start;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:15px 34px;border:2px solid var(--accent);background:var(--accent);color:#f3ecdd;cursor:pointer}
+.form-submit:hover:not(:disabled){background:transparent;color:var(--accent)}
+.form-submit:disabled{opacity:.55;cursor:wait}
+.form-status{font-size:16px;min-height:1.4em}
+.form-status.ok{color:#3d8b5f}
+.form-status.err{color:var(--accent)}
+.form-status a{text-decoration:underline;text-underline-offset:3px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+@media(max-width:760px){.modal-grid{grid-template-columns:1fr}.modal-intro p{max-width:none}}
+@media(max-width:520px){.form-row{grid-template-columns:1fr}.modal-backdrop{padding:10px}.modal{padding:30px 22px}.field textarea{min-height:96px}}
+
 /* ---- toggle + expanding disc (kept mechanism) ---- */
 .theme-disc{position:fixed;top:7px;right:max(16px,calc((100vw - 1240px)/2 + 32px));z-index:1;width:40px;height:40px;border-radius:50%;background:var(--disc);transform:scale(0);transform-origin:center;pointer-events:none;transition:transform 1000ms ease-in-out;will-change:transform}
 [data-disc="dark"] .theme-disc{transform:scale(var(--disc-scale,90))}
@@ -239,8 +275,40 @@ footer a:hover{color:var(--accent)}
     <p class="lbl smallcaps">Contact</p>
     <h2><span class="l1">Have something</span><span class="l2">to build?</span></h2>
     <p>Send the details. Scope and timeline in writing first.</p>
-    <a class="mail" href="mailto:ahmed.hassan@bclient.tech">ahmed.hassan@bclient.tech</a>
-    <footer class="smallcaps"><span>© 2026 Ahmed Hassan</span><span><a href="https://github.com/DarkDevill1">GitHub</a> · <a href="https://bclient.tech">bclient.tech</a></span></footer>
+    <button class="contact-open" id="contactOpen" type="button" aria-haspopup="dialog" aria-controls="contactModal">Send a message</button>
+    <footer class="smallcaps"><span>© 2026 Ahmed Hassan</span><span class="foot-links"><a class="mail-link" href="mailto:ahmed.hassan@bclient.tech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>ahmed.hassan@bclient.tech</a><span aria-hidden="true">·</span><a href="https://github.com/DarkDevill1">GitHub</a><span aria-hidden="true">·</span><a href="https://bclient.tech">bclient.tech</a></span></footer>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="contactBackdrop" hidden>
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <button class="modal-close" id="contactClose" type="button" aria-label="Close contact form">×</button>
+    <div class="modal-grid">
+      <div class="modal-intro">
+        <p class="lbl smallcaps">Send a message</p>
+        <h3 id="contactTitle">Tell me what <em>you're building.</em></h3>
+        <p>Share a little context and I'll get back to you by email.</p>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="field"><label for="cf-first">First name</label><input id="cf-first" name="first_name" type="text" autocomplete="given-name" required></div>
+          <div class="field"><label for="cf-last">Last name</label><input id="cf-last" name="last_name" type="text" autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="cf-topic">Choose a topic</label>
+          <select id="cf-topic" name="topic" required>
+            <option value="" selected>Select a topic</option>
+            <option value="App">App</option>
+            <option value="Website">Website</option>
+            <option value="Hardware/Embedded">Hardware / Embedded</option>
+            <option value="Other">Other</option>
+          </select></div>
+        <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" placeholder="Type your message..." required></textarea></div>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="form-submit" id="cf-submit" type="submit">Submit</button>
+        <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </div>
 </div>
 
@@ -251,6 +319,58 @@ sync(root.getAttribute('data-theme')==='light'?'light':'dark');
 function sizeDisc(){var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;var end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));root.style.setProperty('--disc-scale',String(Math.ceil((end*2.8)/40)+2));}
 sizeDisc();addEventListener('resize',sizeDisc);var busy=false;
 btn.addEventListener('click',function(){if(busy)return;var next=root.getAttribute('data-theme')==='light'?'dark':'light';busy=true;sizeDisc();root.setAttribute('data-disc',next);sync(next);try{localStorage.setItem('ah-theme',next);}catch(e){}root.setAttribute('data-theme',next);setTimeout(function(){busy=false;},1000);});})();
+</script>
+
+<script>
+(function(){
+var backdrop=document.getElementById('contactBackdrop'),openBtn=document.getElementById('contactOpen'),
+closeBtn=document.getElementById('contactClose'),form=document.getElementById('contactForm'),
+status=document.getElementById('cf-status'),submitBtn=document.getElementById('cf-submit'),lastFocus=null;
+function open(){lastFocus=document.activeElement;backdrop.hidden=false;document.body.style.overflow='hidden';document.getElementById('cf-first').focus();}
+function close(){backdrop.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+openBtn.addEventListener('click',open);
+closeBtn.addEventListener('click',close);
+backdrop.addEventListener('click',function(e){if(e.target===backdrop)close();});
+document.addEventListener('keydown',function(e){
+  if(backdrop.hidden)return;
+  if(e.key==='Escape')close();
+  if(e.key==='Tab'){var f=backdrop.querySelectorAll('button,input,select,textarea,a[href]');f=[].filter.call(f,function(el){return !el.disabled&&el.offsetParent!==null;});
+    if(!f.length)return;var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+});
+function val(id){return document.getElementById(id).value.trim();}
+function mailtoHref(d){
+  var subject='['+d.topic+'] Message from '+d.name;
+  var body=d.message+'\n\n— '+d.name+' ('+d.email+')';
+  return 'mailto:ahmed.hassan@bclient.tech?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!form.checkValidity()){form.reportValidity();return;}
+  var d={name:(val('cf-first')+' '+val('cf-last')).trim(),email:val('cf-email'),topic:val('cf-topic'),message:val('cf-message')};
+  if(form.querySelector('[name="_honey"]').value)return; /* honeypot: silently drop bots */
+  submitBtn.disabled=true;submitBtn.textContent='Sending…';status.className='form-status';status.textContent='';
+  fetch('https://formsubmit.co/ajax/ahmed.hassan@bclient.tech',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({name:d.name,email:d.email,topic:d.topic,message:d.message,
+      _subject:'['+d.topic+'] Portfolio message from '+d.name,_template:'table'})
+  }).then(function(r){
+    return r.json().catch(function(){return {};}).then(function(j){
+      if(!r.ok||!(j.success===true||j.success==='true'))throw new Error('send failed');
+    });
+  }).then(function(){
+    status.className='form-status ok';status.textContent='Message sent. I will reply by email.';
+    form.reset();
+  }).catch(function(){
+    status.className='form-status err';
+    status.innerHTML='Could not send from here. <a href="'+mailtoHref(d)+'">Send it via your email app instead</a> — it is already filled in.';
+  }).then(function(){
+    submitBtn.disabled=false;submitBtn.textContent='Submit';
+  });
+});
+})();
 </script>
 </body>
 </html>
