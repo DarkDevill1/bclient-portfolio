@@ -70,6 +70,25 @@ h1 .red{color:var(--accent);-webkit-text-stroke:0}
 .hero-actions a.line{border-left:0}
 .hero-actions a.line:hover{background:var(--ink);color:var(--bg)}
 
+
+/* ---- robotic arm catch minigame ---- */
+.game-wrap{margin-top:44px;border:2px solid var(--ink)}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.game-head .lbl{color:var(--accent)}
+.game-stats{display:flex;gap:20px;align-items:center;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.game-stats b{font-family:'Fraunces',serif;font-size:20px;color:var(--ink);letter-spacing:0;margin-left:6px}
+.game-lives{color:var(--accent);letter-spacing:.3em;font-size:14px}
+.game-stage{position:relative}
+#catchCanvas{display:block;width:100%;height:300px;touch-action:none;cursor:crosshair;outline:none}
+#catchCanvas:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.game-overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.game-overlay[hidden]{display:none}
+.game-overlay .msg{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+.game-overlay .sub{color:var(--soft);font-size:15.5px;margin-bottom:18px}
+.game-btn{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:13px 26px;border:2px solid var(--accent);background:var(--accent);color:#f3ecdd;cursor:pointer;min-height:44px}
+.game-btn:hover{background:transparent;color:var(--accent)}
+@media(max-width:640px){#catchCanvas{height:260px}.game-head{padding:10px 12px}.game-stats{gap:14px}}
+
 /* ---- red band, set like a contents strip ---- */
 .band{background:var(--accent);color:#f3ecdd;margin-top:64px;padding:16px 0 16px 32px;overflow:hidden;white-space:nowrap;position:relative;z-index:2}
 .band span{margin-right:44px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:19px;letter-spacing:.03em;text-transform:uppercase}
@@ -298,6 +317,26 @@ footer .mail-link svg{width:17px;height:17px;flex:none}
     <a class="solid" href="#work">Contents ↓</a>
     <a class="line" href="https://github.com/DarkDevill1">GitHub ↗</a>
   </div>
+  <div class="game-wrap" id="catchGame">
+    <div class="game-head">
+      <span class="lbl smallcaps">Take a break — catch the parts</span>
+      <div class="game-stats">
+        <span>Score<b id="gameScore">0</b></span>
+        <span>Best<b id="gameBest">0</b></span>
+        <span class="game-lives" id="gameLives" aria-label="3 lives left">●●●</span>
+      </div>
+    </div>
+    <div class="game-stage">
+      <canvas id="catchCanvas" tabindex="0" role="application" aria-label="Robotic arm catch game. Move with mouse, touch, or arrow keys. Catch falling parts, miss three and the game ends."></canvas>
+      <div class="game-overlay" id="gameOverlay">
+        <div>
+          <p class="msg" id="gameMsg">The arm is idle.</p>
+          <p class="sub" id="gameSub">Move with mouse, touch, or ← →. Catch the parts — miss three and it stops.</p>
+          <button class="game-btn" id="gameStart" type="button">Start</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="lead">
@@ -448,6 +487,111 @@ form.addEventListener('submit',function(e){
     submitBtn.disabled=false;submitBtn.textContent='Submit';
   });
 });
+})();
+</script>
+
+<script>
+(function(){
+var canvas=document.getElementById('catchCanvas');if(!canvas)return;
+var ctx=canvas.getContext('2d'),overlay=document.getElementById('gameOverlay'),
+msg=document.getElementById('gameMsg'),sub=document.getElementById('gameSub'),
+startBtn=document.getElementById('gameStart'),scoreEl=document.getElementById('gameScore'),
+bestEl=document.getElementById('gameBest'),livesEl=document.getElementById('gameLives');
+var W=0,H=0,dpr=1,colors={},playing=false,raf=0,last=0,spawnT=0;
+var score=0,lives=3,parts=[],targetX=0,armX=0,keys={},visible=true;
+var best=0;try{best=parseInt(localStorage.getItem('ah-catch-best')||'0',10)||0;}catch(e){}
+bestEl.textContent=best;
+function readColors(){var cs=getComputedStyle(document.documentElement);
+ colors={bg:cs.getPropertyValue('--bg').trim(),ink:cs.getPropertyValue('--ink').trim(),
+ soft:cs.getPropertyValue('--soft').trim(),accent:cs.getPropertyValue('--accent').trim(),
+ rule:cs.getPropertyValue('--rule').trim()};}
+readColors();
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function resize(){var r=canvas.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);
+ W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);if(!targetX){targetX=armX=W/2;}targetX=Math.max(30,Math.min(W-30,targetX));draw();}
+function gripper(){return{x:armX+34,y:H-96};}
+function spawn(x){var types=['gear','chip','bolt'];
+ parts.push({x:(x!=null?x:30+Math.random()*(W-60)),y:-18,vy:95+Math.random()*55+score*2.2,
+ type:types[Math.floor(Math.random()*3)],rot:Math.random()*6.28,vr:(Math.random()-.5)*2.4,r:13});}
+function drawPart(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+ if(p.type==='gear'){ctx.fillStyle=colors.accent;for(var i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(-3,-15,6,7);}
+  ctx.beginPath();ctx.arc(0,0,11,0,6.29);ctx.fill();ctx.fillStyle=colors.bg;ctx.beginPath();ctx.arc(0,0,4.5,0,6.29);ctx.fill();}
+ else if(p.type==='chip'){ctx.fillStyle=colors.ink;ctx.fillRect(-11,-11,22,22);ctx.strokeStyle=colors.ink;ctx.lineWidth=2;
+  for(var j=-7;j<=7;j+=7){ctx.beginPath();ctx.moveTo(j,-11);ctx.lineTo(j,-16);ctx.moveTo(j,11);ctx.lineTo(j,16);
+  ctx.moveTo(-11,j);ctx.lineTo(-16,j);ctx.moveTo(11,j);ctx.lineTo(16,j);ctx.stroke();}
+  ctx.fillStyle=colors.bg;ctx.beginPath();ctx.arc(0,0,3.5,0,6.29);ctx.fill();}
+ else{ctx.fillStyle=colors.soft;ctx.beginPath();for(var k=0;k<6;k++){var a=k*Math.PI/3;
+  var px=Math.cos(a)*12,py=Math.sin(a)*12;k?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.fill();
+  ctx.fillStyle=colors.bg;ctx.beginPath();ctx.arc(0,0,5,0,6.29);ctx.fill();}
+ ctx.restore();}
+function drawArm(){var base={x:armX,y:H-8},g={x:armX+34,y:H-96};
+ /* two-link IK */
+ var L1=Math.min(150,H*.55),L2=Math.min(140,H*.5);
+ var dx=g.x-base.x,dy=g.y-base.y,d=Math.min(Math.hypot(dx,dy),L1+L2-2);
+ var a=Math.atan2(dy,dx),c=Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d||1))));
+ var elbow={x:base.x+Math.cos(a-c)*L1,y:base.y+Math.sin(a-c)*L1};
+ /* reach clamp for gripper drawing */
+ var hand={x:base.x+Math.cos(a)*d,y:base.y+Math.sin(a)*d};
+ ctx.lineCap='round';
+ ctx.strokeStyle=colors.rule;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,H-8);ctx.lineTo(W,H-8);ctx.stroke();
+ ctx.strokeStyle=colors.ink;ctx.lineWidth=11;ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(elbow.x,elbow.y);ctx.stroke();
+ ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(elbow.x,elbow.y);ctx.lineTo(hand.x,hand.y);ctx.stroke();
+ [base,elbow].forEach(function(j){ctx.fillStyle=colors.bg;ctx.strokeStyle=colors.accent;ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(j.x,j.y,9,0,6.29);ctx.fill();ctx.stroke();
+  ctx.fillStyle=colors.accent;ctx.beginPath();ctx.arc(j.x,j.y,3,0,6.29);ctx.fill();});
+ /* base mount */
+ ctx.fillStyle=colors.ink;ctx.fillRect(base.x-26,H-10,52,10);
+ /* gripper claw */
+ ctx.strokeStyle=colors.accent;ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(hand.x-13,hand.y-12);ctx.lineTo(hand.x-13,hand.y+6);ctx.lineTo(hand.x-4,hand.y+10);
+ ctx.moveTo(hand.x+13,hand.y-12);ctx.lineTo(hand.x+13,hand.y+6);ctx.lineTo(hand.x+4,hand.y+10);ctx.stroke();
+ return hand;}
+function draw(){if(!W)return;ctx.fillStyle=colors.bg;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=colors.rule;ctx.globalAlpha=.35;ctx.lineWidth=1;
+ for(var x=40;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+ ctx.globalAlpha=1;parts.forEach(drawPart);drawArm();}
+function hud(){scoreEl.textContent=score;bestEl.textContent=best;
+ livesEl.textContent='●'.repeat(Math.max(0,lives))+'○'.repeat(Math.max(0,3-lives));
+ livesEl.setAttribute('aria-label',lives+' lives left');}
+function end(){playing=false;cancelAnimationFrame(raf);
+ if(score>best){best=score;try{localStorage.setItem('ah-catch-best',String(best));}catch(e){}}
+ hud();msg.textContent='Game over — '+score+' caught.';
+ sub.textContent=score>=best&&score>0?'New best. The arm rests.':'Best is '+best+'. Run it again?';
+ startBtn.textContent='Play again';overlay.hidden=false;draw();}
+function step(t){if(!playing)return;var dt=Math.min(.033,(t-last)/1000||.016);last=t;
+ if(keys.left)targetX-=420*dt;if(keys.right)targetX+=420*dt;
+ targetX=Math.max(30,Math.min(W-30,targetX));
+ armX+=(targetX-armX)*Math.min(1,dt*14);
+ spawnT-=dt;var interval=Math.max(.55,1.05-score*.012);
+ if(spawnT<=0){spawn();spawnT=interval;}
+ var g=gripper();
+ for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.y+=p.vy*dt;p.rot+=p.vr*dt;
+  if(Math.abs(p.x-g.x)<30&&Math.abs(p.y-g.y)<24){parts.splice(i,1);score++;hud();continue;}
+  if(p.y>H-14){parts.splice(i,1);lives--;hud();if(lives<=0){draw();end();return;}}}
+ draw();raf=requestAnimationFrame(step);}
+function start(){score=0;lives=3;parts=[];spawnT=.2;playing=true;overlay.hidden=true;hud();
+ last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(step);canvas.focus({preventScroll:true});}
+startBtn.addEventListener('click',start);
+function pointer(e){var r=canvas.getBoundingClientRect();targetX=e.clientX-r.left;}
+canvas.addEventListener('pointermove',pointer);
+canvas.addEventListener('pointerdown',function(e){pointer(e);if(playing)e.preventDefault();});
+canvas.addEventListener('touchmove',function(e){if(playing)e.preventDefault();},{passive:false});
+canvas.addEventListener('keydown',function(e){
+ if(e.key==='ArrowLeft'){keys.left=true;e.preventDefault();}
+ if(e.key==='ArrowRight'){keys.right=true;e.preventDefault();}
+ if((e.key===' '||e.key==='Enter')&&!playing){e.preventDefault();start();}});
+canvas.addEventListener('keyup',function(e){
+ if(e.key==='ArrowLeft')keys.left=false;if(e.key==='ArrowRight')keys.right=false;});
+/* pause off-screen / hidden tab */
+function setVisible(v){visible=v;if(!v&&playing){cancelAnimationFrame(raf);}
+ else if(v&&playing){last=performance.now();raf=requestAnimationFrame(step);}}
+if('IntersectionObserver' in window){new IntersectionObserver(function(en){setVisible(en[0].isIntersecting);},{threshold:.15}).observe(canvas);}
+document.addEventListener('visibilitychange',function(){setVisible(!document.hidden);});
+window.addEventListener('resize',resize);
+resize();hud();
+window.__catchGame={start:start,spawn:spawn,state:function(){return{playing:playing,score:score,lives:lives,parts:parts.length,armX:armX,targetX:targetX,W:W,H:H};},
+ setTarget:function(x){targetX=x;},parts:function(){return parts;}};
 })();
 </script>
 </body>
