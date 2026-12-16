@@ -488,9 +488,8 @@ h1 .name-big{font-size:clamp(42px,4.9vw,74px);white-space:nowrap}
 /* ===== 3D particle blob hero visual (replaces game) ===== */
 .blob-wrap{position:relative;min-height:430px;display:grid;place-items:center}
 #blobCanvas{display:block;width:100%;height:430px;cursor:crosshair}
-.blob-hint{position:absolute;bottom:6px;right:10px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);opacity:.75;pointer-events:none}
 @media(max-width:980px){.blob-wrap{min-height:380px}#blobCanvas{height:380px}}
-@media(max-width:640px){.blob-wrap{min-height:320px;margin-top:10px}#blobCanvas{height:320px}.blob-hint{right:2px}}
+@media(max-width:640px){.blob-wrap{min-height:320px;margin-top:10px}#blobCanvas{height:320px}}
 
 /* ===== About fill in stats band (mockup) ===== */
 .hero-under .facts{grid-row:1/3}
@@ -537,7 +536,6 @@ h1 .name-big{font-size:clamp(42px,4.9vw,74px);white-space:nowrap}
     </div>
   <div class="blob-wrap" aria-hidden="true">
     <canvas id="blobCanvas"></canvas>
-    <span class="blob-hint">Move your mouse</span>
   </div>
   </div>
   <div class="hero-under">
