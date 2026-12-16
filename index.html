@@ -1,914 +1,270 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahmed Hassan — Software &amp; Hardware Engineer</title>
-<meta name="description" content="Ahmed Hassan builds apps, websites, and embedded systems. Android and web apps, ESP32/Arduino microcontrollers, stepper motor control, and practical AI tools.">
-<meta name="theme-color" content="#0c100e">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpolygon%20points%3D%2250%2C6%2088%2C28%2088%2C72%2050%2C94%2012%2C72%2012%2C28%22%20fill%3D%22%233ecf9f%22%2F%3E%3Cpath%20d%3D%22M50%2026%20L70%2074%20H59%20L50%2050%20L41%2074%20H30%20Z%22%20fill%3D%22%230c100e%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2262%22%20width%3D%2216%22%20height%3D%226%22%20fill%3D%22%233ecf9f%22%2F%3E%3C%2Fsvg%3E">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
-<script>
-(function(){try{var t=localStorage.getItem('ah-theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-disc',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-disc','dark');}})();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Hassan — Apps. Sites. Machines.</title>
+<meta name="description" content="Ahmed Hassan builds offline-first apps, websites and microcontroller systems. Eight public projects, source and live links.">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16130f">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e5">
+<meta property="og:title" content="Ahmed Hassan — Apps. Sites. Machines.">
+<meta property="og:description" content="Offline-first apps, websites and microcontroller systems. Eight public projects, source and live links.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahmed.bclient.tech/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23c22e12%27/%3E%3Ctext x=%2732%27 y=%2747%27 font-family=%27Georgia,serif%27 font-size=%2744%27 font-weight=%27900%27 fill=%27%23f6f1e5%27 text-anchor=%27middle%27%3EA%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23c22e12%27/%3E%3Ctext x=%2732%27 y=%2747%27 font-family=%27Georgia,serif%27 font-size=%2744%27 font-weight=%27900%27 fill=%27%23f6f1e5%27 text-anchor=%27middle%27%3EA%3C/text%3E%3C/svg%3E">
+
+<script>(function(){try{var t=localStorage.getItem('ah-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-disc',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-disc','dark');}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600;1,9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-  @property --bg{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --bg-2{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --panel{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --panel-2{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --ink{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --ink-soft{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --muted{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --mint{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --amber{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --line{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --line-soft{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --on-accent{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --trace{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --mark-border{syntax:"<color>";inherits:true;initial-value:#000}
-  @property --mark-ink{syntax:"<color>";inherits:true;initial-value:#000}
-  :root{transition:--bg 900ms ease-in-out,--bg-2 900ms ease-in-out,--panel 900ms ease-in-out,--panel-2 900ms ease-in-out,--ink 900ms ease-in-out,--ink-soft 900ms ease-in-out,--muted 900ms ease-in-out,--mint 900ms ease-in-out,--amber 900ms ease-in-out,--line 900ms ease-in-out,--line-soft 900ms ease-in-out,--on-accent 900ms ease-in-out,--trace 900ms ease-in-out,--mark-border 900ms ease-in-out,--mark-ink 900ms ease-in-out}
-  :root,[data-theme="dark"]{
-    color-scheme:dark;
-    --bg:#0c100e;
-    --bg-2:#101613;
-    --panel:#121713;
-    --panel-2:#161d19;
-    --ink:#ece9dd;
-    --ink-soft:#c4c8bb;
-    --muted:#8b9284;
-    --mint:#3ecf9f;
-    --green:#0b5e47;
-    --amber:#d99a3d;
-    --line:#262e29;
-    --line-soft:#1c231f;
-    --on-accent:#0c100e;
-    --grid:rgba(236,233,221,.04);
-    --grid-2:rgba(236,233,221,.035);
-    --trace:#2a3a32;
-    --mark-border:#14664e;
-    --mark-ink:#ece9dd;
-    --toggle-shadow:0 6px 22px rgba(0,0,0,.45);
-  }
-  [data-theme="light"]{
-    color-scheme:light;
-    --bg:#f4f1ea;
-    --bg-2:#ede8dc;
-    --panel:#faf7f0;
-    --panel-2:#f1ebdd;
-    --ink:#171b18;
-    --ink-soft:#3d443e;
-    --muted:#6e7367;
-    --mint:#0b5e47;
-    --green:#0b5e47;
-    --amber:#a96f14;
-    --line:#d6cfbc;
-    --line-soft:#e2dbc8;
-    --on-accent:#f4f1ea;
-    --grid:rgba(23,27,24,.055);
-    --grid-2:rgba(23,27,24,.045);
-    --trace:#c6bda3;
-    --mark-border:#0b5e47;
-    --mark-ink:#f4f1ea;
-    --toggle-shadow:0 6px 22px rgba(23,27,24,.22);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  html{background:#f4f1ea;overflow-x:clip}
-  html[data-theme="dark"]{background:#0c100e}
-  body{
-    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-    background:var(--bg);
-    overflow-x:clip;
-    color:var(--ink);
-    line-height:1.65;
-    font-size:16.5px;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{background:var(--mint);color:var(--on-accent)}
-  a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+@property --bg{syntax:"<color>";inherits:true;initial-value:#000}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#000}
+@property --soft{syntax:"<color>";inherits:true;initial-value:#000}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#000}
+@property --rule{syntax:"<color>";inherits:true;initial-value:#000}
+:root{transition:--bg 900ms ease-in-out,--ink 900ms ease-in-out,--soft 900ms ease-in-out,--accent 900ms ease-in-out,--rule 900ms ease-in-out}
+:root,[data-theme="dark"]{color-scheme:dark;--bg:#16130f;--ink:#f0e7d6;--soft:#a99b82;--accent:#e04a2e;--rule:#4a4030;--disc:#16130f}
+[data-theme="light"]{color-scheme:light;--bg:#f6f1e5;--ink:#1c1710;--soft:#655a46;--accent:#c22e12;--rule:#c3b498;--disc:#16130f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:#f6f1e5;scroll-behavior:smooth}
+html[data-theme="dark"]{background:#16130f}
+body{background:var(--bg);color:var(--ink);font-family:'Newsreader',Georgia,serif;font-size:18px;line-height:1.58;overflow-x:clip}
+::selection{background:var(--accent);color:#f6f1e5}
+a{color:inherit}
+.sans{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+.smallcaps{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+.grid{max-width:1240px;margin:0 auto;padding:0 32px;position:relative;z-index:2}
+@media(max-width:640px){.grid{padding:0 20px}}
 
-  /* ---------- top bar ---------- */
-  header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:50}
-  .hero,main,.contact{position:relative;z-index:2}
-  .bar{display:flex;align-items:stretch;justify-content:space-between;height:58px}
-  .brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:.01em;text-decoration:none}
-  .brand .mark{width:30px;height:30px;display:block;flex:none}
-  nav{display:flex;align-items:center;gap:28px;margin-right:56px}
-  nav a{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft)}
-  nav a:hover{color:var(--mint)}
-  nav a.cta{border:1px solid var(--ink);padding:7px 14px;color:var(--ink)}
-  nav a.cta:hover{background:var(--mint);border-color:var(--mint);color:var(--on-accent)}
-  @media(max-width:720px){nav a:not(.cta){display:none}}
-  @media(max-width:480px){.brand{font-size:16px}nav{gap:14px}nav a.cta{padding:6px 10px}}
+/* ---- masthead strip: Swiss grid, editorial rules ---- */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-bottom:4px double var(--ink);padding:18px 0 14px}
+.strip span:nth-child(2),.strip span:nth-child(3){text-align:center}
+.strip span:last-child{text-align:right;padding-right:56px}
+.strip .red{color:var(--accent)}
+@media(max-width:760px){.strip{grid-template-columns:1fr 1fr}.strip span:nth-child(2),.strip span:nth-child(3){display:none}}
 
-  /* ---------- hero ---------- */
-  .hero{padding:64px 0 0;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-  .hero::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:
-      linear-gradient(to right, var(--grid) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-    background-size:72px 72px;
-    mask-image:linear-gradient(to bottom, black 55%, transparent 100%);
-    -webkit-mask-image:linear-gradient(to bottom, black 55%, transparent 100%);
-  }
-  .hero .traces{position:absolute;top:0;right:-40px;width:520px;max-width:60vw;opacity:.5;pointer-events:none}
-  @media(max-width:820px){.hero .traces{display:none}}
-  .hero .wrap{position:relative}
-  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:12px;margin-bottom:26px}
-  .eyebrow::after{content:"";height:1px;background:var(--line);flex:1}
-  .eyebrow .dot{width:8px;height:8px;background:var(--mint);border-radius:50%;flex:none}
-  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(42px,7.2vw,84px);line-height:1.02;letter-spacing:-.015em;text-transform:uppercase}
-  h1 .thin{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-  h1 .grn{color:var(--mint)}
-  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;margin-top:36px;align-items:start}
-  @media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:28px}}
-  .lede{font-size:19px;line-height:1.7;color:var(--ink-soft);max-width:560px}
-  .lede strong{color:var(--ink);font-weight:600}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-  .btn{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border:1px solid var(--ink);transition:background .15s,color .15s,border-color .15s}
-  .btn.solid{background:var(--mint);border-color:var(--mint);color:var(--on-accent);font-weight:500}
-  .btn.solid:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-  .btn.line{color:var(--ink)}
-  .btn.line:hover{background:var(--ink);color:var(--bg)}
+/* ---- hero: Swiss scale, editorial voices ---- */
+.hero{padding:54px 0 0;position:relative}
+.hero .side{position:absolute;right:-4px;top:150px;writing-mode:vertical-rl;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+@media(max-width:980px){.hero .side{display:none}}
+.hero .kicker{color:var(--accent);margin-bottom:18px}
+h1{line-height:.9;text-transform:uppercase}
+h1 .w1{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(64px,12vw,168px);letter-spacing:-.04em}
+h1 .w2{display:block;margin-left:14%;font-family:'Fraunces',serif;font-style:italic;font-weight:900;font-size:clamp(60px,11.4vw,160px);letter-spacing:-.02em;text-transform:none;color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+h1 .w3{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(64px,12vw,168px);letter-spacing:-.04em}
+h1 .red{color:var(--accent);-webkit-text-stroke:0}
+@media(max-width:640px){h1 .w2{margin-left:6%}}
+.hero-under{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:46px;border-top:3px solid var(--ink);padding-top:26px}
+.hero-under .lede{grid-column:1/7;font-size:clamp(20px,2.3vw,25px);line-height:1.48}
+.hero-under .lede em{color:var(--accent)}
+.hero-under .byline{grid-column:1/7;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:11px 0;color:var(--soft)}
+.hero-under .facts{grid-column:8/13;grid-row:1/3;border-top:1px solid var(--ink)}
+.hero-under .facts div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.hero-under .facts b{font-family:'Fraunces',serif;font-weight:900;font-size:38px;line-height:1;color:var(--accent)}
+.hero-under .facts span{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:right}
+@media(max-width:860px){.hero-under .lede,.hero-under .byline{grid-column:1/13}.hero-under .facts{grid-column:1/13;grid-row:auto}}
+.hero-actions{display:flex;margin-top:34px;flex-wrap:wrap}
+.hero-actions a{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:16px 28px;border:3px solid var(--ink)}
+.hero-actions a.solid{background:var(--accent);border-color:var(--accent);color:#f6f1e5}
+.hero-actions a.solid:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.hero-actions a.line{border-left:0}
+.hero-actions a.line:hover{background:var(--ink);color:var(--bg)}
 
-  .spec{border:1px solid var(--line);background:var(--panel)}
-  .spec h3{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
-  .spec h3 span{color:var(--mint)}
-  .spec dl{display:grid;grid-template-columns:118px 1fr}
-  .spec dt,.spec dd{padding:9px 16px;border-bottom:1px solid var(--line-soft);font-size:14.5px}
-  .spec dt{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:12px}
-  .spec dd{font-weight:500}
-  .spec dl > :nth-last-child(-n+2){border-bottom:0}
+/* ---- red band, set like a contents strip ---- */
+.band{background:var(--accent);color:#f6f1e5;margin-top:64px;padding:16px 0 16px 32px;overflow:hidden;white-space:nowrap;position:relative;z-index:2}
+.band span{margin-right:44px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:19px;letter-spacing:.03em;text-transform:uppercase}
+.band span.it{font-family:'Fraunces',serif;font-style:italic;font-weight:600;text-transform:none;letter-spacing:0;font-size:22px}
 
-  .ticker{margin-top:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
-  .ticker div{padding:18px 20px 20px;border-left:1px solid var(--line-soft)}
-  .ticker div:first-child{border-left:0;padding-left:0}
-  .ticker b{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;display:block;line-height:1.1}
-  .ticker b em{font-style:normal;color:var(--mint)}
-  .ticker span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  @media(max-width:720px){.ticker{grid-template-columns:1fr 1fr}.ticker div{padding-left:16px}.ticker div:nth-child(odd){border-left:0;padding-left:0}}
+/* ---- lead story ---- */
+.lead{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:64px 0 4px}
+.lead article{grid-column:1/9}
+.lead aside{grid-column:10/13}
+@media(max-width:900px){.lead article,.lead aside{grid-column:1/13}}
+.lead h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(32px,4.6vw,54px);line-height:1.07;letter-spacing:-.01em;margin-bottom:24px}
+.lead h2 em{font-style:italic;font-weight:400;color:var(--accent)}
+.columns{columns:2;column-gap:38px;column-rule:1px solid var(--rule);text-align:justify;hyphens:auto}
+@media(max-width:640px){.columns{columns:1}}
+.columns p{margin-bottom:14px}
+.columns p:first-child::first-letter{font-family:'Fraunces',serif;font-weight:900;font-size:66px;line-height:.8;float:left;padding:7px 11px 0 0;color:var(--accent)}
+.columns .cont{font-style:italic;color:var(--soft);text-align:right}
+.pullquote{font-family:'Fraunces',serif;font-style:italic;font-size:26px;line-height:1.32;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);padding:20px 0;margin-top:6px}
+.pullquote span{color:var(--accent)}
+.margin-note{margin-top:22px;font-size:15.5px;color:var(--soft);border-left:3px solid var(--accent);padding-left:16px}
+.margin-note b{color:var(--ink);font-weight:500}
 
-  /* ---------- sections ---------- */
-  section{padding:72px 0}
-  section[id],.contact[id]{scroll-margin-top:70px}
-  .sec-head{display:flex;align-items:baseline;gap:18px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:40px}
-  .sec-head .no{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mint);font-weight:500}
-  .sec-head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.6vw,38px);font-weight:700;letter-spacing:-.01em;text-transform:uppercase;line-height:1.1}
-  .sec-head .note{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right}
-  @media(max-width:640px){.sec-head .note{display:none}}
+/* ---- sections ---- */
+section{padding:72px 0 0}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:16px}
+.sec-head .no{grid-column:1/3;font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--accent)}
+.sec-head h2{grid-column:3/10;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:clamp(40px,6.5vw,84px);font-weight:800;line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
+.sec-head h2 em{font-family:'Fraunces',serif;font-style:italic;font-weight:900;text-transform:none;letter-spacing:-.01em}
+.sec-head .folio{grid-column:10/13;color:var(--soft);text-align:right;line-height:1.9}
+@media(max-width:760px){.sec-head .no{grid-column:1/13}.sec-head h2{grid-column:1/13}.sec-head .folio{display:none}}
 
-  /* what I do */
-  .duo{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
-  @media(max-width:820px){.duo{grid-template-columns:1fr}}
-  .duo > div{padding:34px 34px 28px;background:var(--panel)}
-  .duo > div + div{border-left:1px solid var(--line);background:var(--bg-2)}
-  @media(max-width:820px){.duo > div + div{border-left:0;border-top:1px solid var(--line)}}
-  .duo .kicker{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:10px}
-  .duo h3{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;margin-bottom:12px}
-  .duo p{color:var(--ink-soft);font-size:15.5px;margin-bottom:22px}
-  .duo ul{list-style:none}
-  .duo li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line-soft);font-size:15px}
-  .duo li span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);text-align:right;padding-top:3px;white-space:nowrap}
+/* ---- contents index: Swiss rows, serif names ---- */
+.index{list-style:none}
+.index li{border-bottom:1px solid var(--rule)}
+.index a{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:baseline;padding:26px 12px;text-decoration:none;transition:background .12s,color .12s}
+.index a:hover{background:var(--ink);color:var(--bg)}
+.index a:hover .desc,.index a:hover .kind{color:var(--bg)}
+.index .no{grid-column:1/2;font-family:'Fraunces',serif;font-style:italic;font-size:24px;color:var(--accent);line-height:1}
+.index .name{grid-column:2/7;font-family:'Fraunces',serif;font-weight:600;font-size:clamp(30px,4.2vw,50px);letter-spacing:-.015em;line-height:1.02}
+.index .name .arr{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.55em;font-weight:800;vertical-align:.35em;color:var(--accent)}
+.index .kind{grid-column:7/10;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);line-height:1.9}
+.index .desc{grid-column:10/13;color:var(--soft);font-size:16px;line-height:1.5}
+@media(max-width:860px){.index .name{grid-column:2/13}.index .kind{grid-column:2/7}.index .desc{grid-column:7/13}}
+@media(max-width:560px){.index .kind{grid-column:2/13}.index .desc{grid-column:2/13}}
 
-  /* work */
-  .case{display:grid;grid-template-columns:64px 1fr 380px;gap:36px;padding:40px 0;border-bottom:1px solid var(--line-soft);align-items:start}
-  .case:first-of-type{padding-top:6px}
-  @media(max-width:960px){.case{grid-template-columns:44px 1fr}.case .visual{grid-column:2}}
-  @media(max-width:560px){.case{grid-template-columns:1fr;gap:14px}.case .visual{grid-column:1}}
-  .case .idx{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);padding-top:8px}
-  .case .idx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:30px;color:var(--ink);font-weight:700;line-height:1}
-  .case h3{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
-  .case .kind{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:8px 0 14px}
-  .case p{color:var(--ink-soft);max-width:560px;font-size:16px}
-  .meta{margin-top:20px;border-top:1px solid var(--line-soft);max-width:560px}
-  .meta div{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px}
-  .meta dt{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
-  .meta dd{font-weight:500}
-  .case .links{margin-top:20px;display:flex;gap:22px;flex-wrap:wrap}
-  .case .links a{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--mint);padding-bottom:2px}
-  .case .links a:hover{color:var(--mint)}
+/* ---- departments / skills ---- */
+.depts{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:8px}
+.dept{grid-column:span 4;border-top:10px solid var(--ink);padding-top:20px}
+.dept.red{border-top-color:var(--accent)}
+@media(max-width:860px){.dept{grid-column:span 12}}
+.dept .dept-no{color:var(--accent)}
+.dept h3{font-family:'Fraunces',serif;font-weight:600;font-size:30px;margin:6px 0 16px}
+.dept ul{list-style:none}
+.dept li{padding:8px 0;border-top:1px dotted var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:18px}
+.dept li span{color:var(--soft);font-style:italic;text-align:right;font-size:15.5px}
 
-  .visual{border:1px solid var(--line);background:var(--panel)}
-  .visual figcaption{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:12px}
-  .shots{display:grid;grid-template-columns:1fr 1fr;gap:0}
-  .shots figure{margin:0}
-  .shots figure + figure{border-left:1px solid var(--line-soft)}
-  .shots img{display:block;width:100%;height:auto}
-  .shots figcaption{border-top:1px solid var(--line-soft)}
-  .visual.panel{padding:24px}
-  .visual .fig-title{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;justify-content:space-between}
-  .visual ul{list-style:none;font-family:'IBM Plex Mono',monospace;font-size:13px}
-  .visual li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line-soft)}
-  .visual li span{color:var(--muted);text-align:right}
-  .visual li b{font-weight:500;color:var(--mint)}
-  .visual svg{display:block;width:100%;height:auto}
+/* ---- services, as a ruled table ---- */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--ink);margin-top:28px}
+@media(max-width:860px){.svc{grid-template-columns:1fr}}
+.svc>div{padding:28px}
+.svc>div+div{border-left:3px solid var(--ink)}
+@media(max-width:860px){.svc>div+div{border-left:0;border-top:3px solid var(--ink)}}
+.svc .no{font-family:'Fraunces',serif;font-style:italic;font-size:19px;color:var(--accent)}
+.svc h3{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-transform:uppercase;margin:10px 0 12px}
+.svc p{color:var(--soft);font-size:16px}
 
-  /* terminal block */
-  .term{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.9;background:#0a0d0b;color:#ece9dd;border:1px solid var(--line-soft);padding:18px 20px;overflow-x:auto;white-space:nowrap}
-  .term .p{color:#8b9284}
-  .term .in{color:#ece9dd}
-  .term .ok{color:#3ecf9f}
-  .term .dim{color:#8b9284}
+/* ---- contact: ink block, editorial voice ---- */
+.contact{margin-top:88px;background:var(--ink);color:var(--bg);padding:72px 0 0;position:relative;z-index:2}
+.contact .lbl{color:var(--accent);margin-bottom:24px}
+.contact h2{line-height:.94;text-transform:uppercase}
+.contact h2 .l1{display:block;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(52px,10vw,138px);letter-spacing:-.035em}
+.contact h2 .l2{display:block;margin-left:10%;font-family:'Fraunces',serif;font-style:italic;font-weight:900;font-size:clamp(50px,9.6vw,132px);text-transform:none;letter-spacing:-.02em;color:var(--accent)}
+.contact p{max-width:540px;margin-top:28px;font-size:18.5px;opacity:.78}
+.contact .mail{display:inline-block;margin-top:36px;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(20px,3.4vw,32px);text-decoration:none;border-bottom:3px solid var(--accent);padding-bottom:4px}
+.contact .mail:hover{color:var(--accent)}
+footer{margin-top:72px;border-top:1px solid var(--soft);padding:20px 0 34px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;opacity:.85}
+footer a{text-decoration:none}
+footer a:hover{color:var(--accent)}
 
-  /* stack table */
-  .stack{width:100%;border-collapse:collapse;border:1px solid var(--line);background:var(--panel)}
-  .stack th,.stack td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line-soft);vertical-align:top}
-  .stack tr:last-child th,.stack tr:last-child td{border-bottom:0}
-  .stack th{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;width:220px;padding-top:20px}
-  .stack td{font-size:16px;color:var(--ink-soft)}
-  .stack td b{font-weight:600;color:var(--ink)}
-  .stack .sep{color:var(--mint);padding:0 6px}
-  @media(max-width:640px){.stack th{display:block;width:auto;padding-bottom:2px;border-bottom:0}.stack td{display:block;padding-top:2px}}
-
-  /* services */
-  .svc{border-top:2px solid var(--ink)}
-  .svc-row{display:grid;grid-template-columns:56px 1.1fr 1.4fr auto;gap:28px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line-soft)}
-  @media(max-width:820px){.svc-row{grid-template-columns:40px 1fr}.svc-row .desc{grid-column:2}.svc-row .ask{grid-column:2}}
-  .svc-row .no{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mint)}
-  .svc-row h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;line-height:1.25}
-  .svc-row .desc{color:var(--ink-soft);font-size:15.5px;max-width:480px}
-  .svc-row .desc ul{list-style:none;margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);line-height:2}
-  .svc-row .desc ul li::before{content:"— ";color:var(--mint)}
-  .svc-row .ask{text-align:right;white-space:nowrap}
-  .svc-row .ask a{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid var(--mint);padding-bottom:2px}
-  .svc-row .ask a:hover{color:var(--mint)}
-  @media(max-width:820px){.svc-row .ask{text-align:left}}
-  .svc-note{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);margin-top:18px;letter-spacing:.02em}
-
-  /* process */
-  .proc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--panel)}
-  @media(max-width:820px){.proc{grid-template-columns:1fr}}
-  .proc > div{padding:28px}
-  .proc > div + div{border-left:1px solid var(--line-soft)}
-  @media(max-width:820px){.proc > div + div{border-left:0;border-top:1px solid var(--line-soft)}}
-  .proc .step-no{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mint);letter-spacing:.12em;margin-bottom:14px}
-  .proc h3{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;margin-bottom:8px}
-  .proc p{color:var(--ink-soft);font-size:15px}
-
-  /* contact / footer */
-  .contact{background:var(--bg-2);border-top:1px solid var(--line);padding:84px 0 0;position:relative;overflow:hidden}
-  .contact::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:
-      linear-gradient(to right, var(--grid-2) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-2) 1px, transparent 1px);
-    background-size:72px 72px;
-    mask-image:linear-gradient(to top, black 40%, transparent 100%);
-    -webkit-mask-image:linear-gradient(to top, black 40%, transparent 100%);
-  }
-  .contact .wrap{position:relative}
-  .contact .eyebrow{color:var(--mint)}
-  .contact .eyebrow::after{background:var(--line)}
-  .contact h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,5.6vw,60px);font-weight:700;line-height:1.08;text-transform:uppercase;letter-spacing:-.01em;max-width:760px}
-  .contact h2 .grn{color:var(--mint)}
-  .contact p{color:var(--ink-soft);max-width:560px;margin-top:20px;font-size:17px}
-  .contact .mail{display:inline-block;margin-top:34px;font-family:'IBM Plex Mono',monospace;font-size:clamp(15px,2.6vw,21px);color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:16px 24px;background:var(--panel)}
-  .contact .mail:hover{border-color:var(--mint);color:var(--mint)}
-  .foot{margin-top:72px;border-top:1px solid var(--line-soft);padding:22px 0 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .foot a{color:var(--ink-soft);text-decoration:none}
-  .foot a:hover{color:var(--mint)}
-
-  /* ---------- theme toggle ---------- */
-  .theme-toggle{
-    position:fixed;top:9px;right:max(16px,calc((100vw - 1120px)/2 + 24px));z-index:80;
-    width:40px;height:40px;border-radius:50%;cursor:pointer;
-    display:grid;place-items:center;
-    background:var(--ink);color:var(--bg);
-    border:1px solid var(--line);
-    box-shadow:var(--toggle-shadow);
-    transition:background-color .4s ease,color .4s ease,border-color .4s ease,transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .theme-toggle:hover{transform:scale(1.08);box-shadow:0 10px 28px rgba(0,0,0,.32)}
-  .theme-toggle:active{transform:scale(.93)}
-  .theme-toggle:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-  .theme-toggle svg{width:20px;height:20px;display:block;overflow:visible}
-  .theme-toggle .icon-sun,.theme-toggle .icon-moon{
-    transform-origin:center;
-    transition:opacity .4s ease,transform .55s cubic-bezier(.34,1.4,.64,1);
-  }
-  .theme-toggle .rays{transform-origin:center;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-  .theme-toggle:hover .rays{transform:rotate(45deg)}
-  [data-theme="dark"] .theme-toggle .icon-moon{opacity:0;transform:rotate(-100deg) scale(.4)}
-  [data-theme="light"] .theme-toggle .icon-sun{opacity:0;transform:rotate(100deg) scale(.4)}
-
-  /* themed inline SVG artwork (presentation attributes -> variables) */
-  svg [stroke="#2a3a32"]{stroke:var(--trace)}
-  svg [fill="#0c100e"]{fill:var(--bg)}
-  svg [stroke="#3ecf9f"]{stroke:var(--mint)}
-  svg [fill="#3ecf9f"]{fill:var(--mint)}
-  svg [stroke="#8b9284"]{stroke:var(--muted)}
-  svg [fill="#8b9284"]{fill:var(--muted)}
-  svg [stroke="#ece9dd"]{stroke:var(--ink)}
-  svg [fill="#ece9dd"]{fill:var(--ink)}
-  svg [fill="#161d19"]{fill:var(--panel-2)}
-  svg [stroke="#d99a3d"]{stroke:var(--amber)}
-  svg [fill="#d99a3d"]{fill:var(--amber)}
-
-  /* ---------- expanding dark disc (video technique) ---------- */
-  .theme-disc{
-    position:fixed;top:9px;right:max(16px,calc((100vw - 1120px)/2 + 24px));z-index:1;
-    width:40px;height:40px;border-radius:50%;
-    background:#0c100e;
-    transform:scale(0);transform-origin:center;
-    pointer-events:none;
-  }
-  .theme-disc{transition:transform 1000ms ease-in-out;will-change:transform}
-  [data-disc="dark"] .theme-disc{transform:scale(var(--disc-scale,90))}
-  /* content colours melt over the same 1000ms as the disc */
-  </style>
+/* ---- toggle + expanding disc (kept mechanism) ---- */
+.theme-disc{position:fixed;top:14px;right:max(16px,calc((100vw - 1240px)/2 + 32px));z-index:1;width:40px;height:40px;border-radius:50%;background:var(--disc);transform:scale(0);transform-origin:center;pointer-events:none;transition:transform 1000ms ease-in-out;will-change:transform}
+[data-disc="dark"] .theme-disc{transform:scale(var(--disc-scale,90))}
+.theme-toggle{position:fixed;top:14px;right:max(16px,calc((100vw - 1240px)/2 + 32px));z-index:80;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:var(--accent);color:#f6f1e5;border:2px solid var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.34,1.56,.64,1);-webkit-tap-highlight-color:transparent}
+.theme-toggle:hover{transform:scale(1.08)}.theme-toggle:active{transform:scale(.93)}
+.theme-toggle svg{width:20px;height:20px;display:block;overflow:visible}
+.theme-toggle .icon-sun,.theme-toggle .icon-moon{transform-origin:center;transition:opacity .4s,transform .55s cubic-bezier(.34,1.4,.64,1)}
+.theme-toggle .rays{transform-origin:center;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.theme-toggle:hover .rays{transform:rotate(45deg)}
+[data-theme="dark"] .theme-toggle .icon-moon{opacity:0;transform:rotate(-100deg) scale(.4)}
+[data-theme="light"] .theme-toggle .icon-sun{opacity:0;transform:rotate(100deg) scale(.4)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-
 <div class="theme-disc" aria-hidden="true"></div>
-
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle light / dark mode">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-    <g class="icon-sun">
-      <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"></circle>
-      <g class="rays">
-        <path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/>
-      </g>
-    </g>
-    <path class="icon-moon" d="M20.4 14.2A8.6 8.6 0 1 1 9.8 3.6a7.1 7.1 0 0 0 10.6 10.6z" fill="currentColor" stroke="none"></path>
-  </svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="icon-sun"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"></circle><g class="rays"><path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></g></g><path class="icon-moon" d="M20.4 14.2A8.6 8.6 0 1 1 9.8 3.6a7.1 7.1 0 0 0 10.6 10.6z" fill="currentColor" stroke="none"></path></svg>
 </button>
 
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 88,28 88,72 50,94 12,72 12,28" fill="#3ecf9f"/><path d="M50 26 L70 74 H59 L50 50 L41 74 H30 Z" fill="#0c100e"/><rect x="42" y="62" width="16" height="6" fill="#3ecf9f"/></svg> Ahmed Hassan</a>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#stack">Stack</a>
-      <a href="#services">Services</a>
-      <a class="cta" href="#contact">Contact</a>
-    </nav>
-  </div>
+<div class="grid">
+<header class="strip smallcaps">
+  <span>Ahmed Hassan</span><span>Vol. I — No. 8</span><span class="red">Open to Projects</span><span>Portfolio · 2026</span>
 </header>
 
 <div class="hero">
-  <svg class="traces" viewBox="0 0 520 360" fill="none" aria-hidden="true">
-    <g stroke="#2a3a32" stroke-width="1.5">
-      <path d="M520 40 H360 L320 80 H180"/>
-      <path d="M520 110 H430 L390 150 H260 L220 190 H90"/>
-      <path d="M520 190 H460 L420 230 H300"/>
-      <path d="M520 270 H380 L340 310 H200"/>
-      <path d="M470 0 V70 L430 110"/>
-      <path d="M300 80 V150"/>
-    </g>
-    <g fill="#0c100e" stroke="#3ecf9f" stroke-width="1.5">
-      <circle cx="180" cy="80" r="4"/>
-      <circle cx="90" cy="190" r="4"/>
-      <circle cx="300" cy="230" r="4"/>
-      <circle cx="200" cy="310" r="4"/>
-    </g>
-    <g fill="#3ecf9f">
-      <circle cx="360" cy="40" r="2.5"/>
-      <circle cx="430" cy="110" r="2.5"/>
-      <circle cx="460" cy="190" r="2.5"/>
-      <circle cx="380" cy="270" r="2.5"/>
-    </g>
-  </svg>
-  <div class="wrap">
-    <p class="eyebrow"><span class="dot"></span> Ahmed Hassan — Software &amp; Hardware</p>
-    <h1>Apps, sites<span class="thin">&amp; machines</span>that <span class="grn">work.</span></h1>
-
-    <div class="hero-grid">
-      <div>
-        <p class="lede">I am an engineering student who builds on both sides of the board: <strong>Android and web apps</strong> people use every day, and the <strong>microcontroller systems</strong> that move real hardware — stepper motors, encoders, and closed-loop control.</p>
-        <div class="hero-actions">
-          <a class="btn solid" href="#work">Selected work</a>
-          <a class="btn line" href="https://github.com/DarkDevill1" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-      </div>
-
-      <aside class="spec" aria-label="Profile summary">
-        <h3>Profile <span>AH-2026</span></h3>
-        <dl>
-          <dt>Field</dt><dd>Computer vision &amp; embedded systems</dd>
-          <dt>Builds</dt><dd>Apps · Websites · Robots</dd>
-          <dt>Boards</dt><dd>ESP32 · Arduino</dd>
-          <dt>Status</dt><dd>Open to projects</dd>
-        </dl>
-      </aside>
+  <p class="side">Offline-first — No accounts — No tracking</p>
+  <p class="kicker smallcaps">Software &amp; Hardware · Est. 2026</p>
+  <h1><span class="w1">Apps<span class="red">.</span></span><span class="w2">Sites.</span><span class="w3">Machines<span class="red">.</span></span></h1>
+  <div class="hero-under">
+    <p class="lede">Engineering student building on both sides of the board: <em>apps people open every day</em> and the <em>microcontroller systems</em> that move real hardware. Eight projects shipped, all public, all working offline.</p>
+    <div class="byline smallcaps"><span>By Ahmed Hassan</span><span>Vision &amp; Embedded</span><span>Source + Live Links</span></div>
+    <div class="facts">
+      <div><b>17,100</b><span>Foods in<br>Sa3rati</span></div>
+      <div><b>347</b><span>Exercises in<br>IronGuide</span></div>
+      <div><b>4</b><span>Joints, closed-loop<br>PID arm</span></div>
+      <div><b>8</b><span>Public projects<br>on GitHub</span></div>
     </div>
-
-    <div class="ticker">
-      <div><b>17,100</b><span>Foods in the Sa3rati database</span></div>
-      <div><b>4<em>-joint</em></b><span>Robotic arm, closed-loop PID</span></div>
-      <div><b>8</b><span>Public projects on GitHub</span></div>
-      <div><b>100<em>%</em></b><span>Offline-capable, no accounts</span></div>
-    </div>
+  </div>
+  <div class="hero-actions">
+    <a class="solid" href="#work">Contents ↓</a>
+    <a class="line" href="https://github.com/DarkDevill1">GitHub ↗</a>
   </div>
 </div>
 
-<main class="wrap">
-
-  <section id="what">
-    <div class="sec-head">
-      <span class="no">01</span>
-      <h2>What I do</h2>
-      <span class="note">Two disciplines,<br>one workbench</span>
+<div class="lead">
+  <article>
+    <p class="smallcaps" style="color:var(--accent);margin-bottom:14px">The Lead Story</p>
+    <h2>One engineer, two disciplines, <em>eight shipped projects.</em></h2>
+    <div class="columns">
+      <p>Most portfolios pick a side. This one refuses. On one bench sit Android and web applications people open every day — a calorie tracker with seventeen thousand foods, a gym coach with three hundred and forty-seven guided exercises, a study planner that reschedules itself. On the other bench, a four-joint robotic arm learning to know exactly where it is.</p>
+      <p>The thread running through all of it is restraint: software that works offline, keeps its data on the device, and asks for no account. Hardware that closes the loop with encoders and PID control instead of hoping the motor arrived. Nothing here needs a server to justify itself.</p>
+      <p>Every project in the contents below is public, with source code and a live version you can open. Try the work first; the pitch can wait.</p>
+      <p class="cont">— continued in the contents, overleaf →</p>
     </div>
+  </article>
+  <aside>
+    <blockquote class="pullquote">“Software that works offline. Hardware that <span>proves</span> where it is.”</blockquote>
+    <p class="margin-note"><b>Editor’s note.</b> No prices on this page, no account walls, no tracking scripts. If a link below opens, the project is real; if it does not, that is a bug worth reporting.</p>
+  </aside>
+</div>
+</div>
 
-    <div class="duo">
-      <div>
-        <p class="kicker">A — Software</p>
-        <h3>Apps &amp; websites</h3>
-        <p>Products that ship and stay fast: installable Android apps, web apps with real databases behind them, and business sites that load instantly and convert visitors into calls.</p>
-        <ul>
-          <li>Android apps <span>Capacitor · SQLite</span></li>
-          <li>Web apps &amp; dashboards <span>TypeScript · Python</span></li>
-          <li>AI-powered tools <span>Vision · Photo analysis</span></li>
-          <li>Business websites <span>Landing pages · Stores</span></li>
-        </ul>
-      </div>
-      <div>
-        <p class="kicker">B — Hardware</p>
-        <h3>Embedded &amp; motion</h3>
-        <p>Firmware and electronics for things that move: microcontroller programming, motor drive, position feedback, and control loops tuned on real hardware, not just in simulation.</p>
-        <ul>
-          <li>Microcontrollers <span>ESP32 · Arduino</span></li>
-          <li>Stepper drive <span>DRV8825 · Microstepping</span></li>
-          <li>Feedback &amp; sensing <span>Encoders · Sensors</span></li>
-          <li>Control <span>PID · Homing · Ramps</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+<div class="band" aria-hidden="true"><span>Android Apps</span><span class="it">websites,</span><span>ESP32</span><span class="it">computer vision,</span><span>PID Control</span><span class="it">offline-first</span></div>
 
-  <section id="work" style="padding-top:8px">
-    <div class="sec-head">
-      <span class="no">02</span>
-      <h2>Selected work</h2>
-      <span class="note">Live links &amp;<br>source code</span>
-    </div>
+<div class="grid">
+<section id="work">
+  <div class="sec-head"><span class="no">§ 01</span><h2><em>Contents</em></h2><span class="folio smallcaps">Selected Work<br>pp. 01–08</span></div>
+  <ol class="index">
+    <li><a href="https://github.com/DarkDevill1/Sa3rati"><span class="no">01</span><span class="name">Sa3rati <span class="arr">↗</span></span><span class="kind">Android<br>Nutrition</span><span class="desc">Type what you ate the way you would say it; a parser reads it against 17,100 foods and logs calories and protein. No internet permission at all.</span></a></li>
+    <li><a href="https://github.com/DarkDevill1/robotic-arm"><span class="no">02</span><span class="name">The Four-Joint Arm <span class="arr">↗</span></span><span class="kind">Embedded<br>Motion</span><span class="desc">Steppers under an ESP32, DRV8825 drivers, 600 P/R encoders reporting true position. PID closes the loop; homing keeps it honest.</span></a></li>
+    <li><a href="https://darkdevill1.github.io/SpotYourFoodv1.1/"><span class="no">03</span><span class="name">SpotYourFood <span class="arr">↗</span></span><span class="kind">Web<br>Vision AI</span><span class="desc">Point a camera at a meal. A vision model names it and estimates grams, calories and protein — every number editable before it logs.</span></a></li>
+    <li><a href="https://darkdevill1.github.io/old-photo-restoration/"><span class="no">04</span><span class="name">Old Photo Restoration <span class="arr">↗</span></span><span class="kind">Web<br>Imaging</span><span class="desc">Faded family photographs restored in the browser: colour corrected, yellowing lifted, faces sharpened. Nothing is uploaded.</span></a></li>
+    <li><a href="https://github.com/DarkDevill1/bclient-portfolio"><span class="no">05</span><span class="name">bclient.tech <span class="arr">↗</span></span><span class="kind">Website<br>Infrastructure</span><span class="desc">This publication itself — one hand-built page on a custom domain, served from the edge, business email behind it. No builder, no template.</span></a></li>
+    <li><a href="https://darkdevill1.github.io/mizan/"><span class="no">06</span><span class="name">Mizan <span class="arr">↗</span></span><span class="kind">Web<br>Finance</span><span class="desc">Log an expense in under five seconds. Accounts, budgets, goals and debts, exact integer money math, PIN lock, data on-device.</span></a></li>
+    <li><a href="https://darkdevill1.github.io/ironguide/"><span class="no">07</span><span class="name">IronGuide <span class="arr">↗</span></span><span class="kind">Web<br>Fitness</span><span class="desc">347 guided exercises in English and Arabic, a video for every movement, plans, rest timer and personal records. Fully offline.</span></a></li>
+    <li><a href="https://darkdevill1.github.io/studypulse/"><span class="no">08</span><span class="name">StudyPulse <span class="arr">↗</span></span><span class="kind">Web<br>Education</span><span class="desc">Timetable, deadlines, a study plan that reschedules itself, Pomodoro, SM-2 flashcards, GPA and attendance. Bilingual, offline.</span></a></li>
+  </ol>
+</section>
 
-    <article class="case">
-      <div class="idx"><b>01</b>2026</div>
-      <div>
-        <h3>Sa3rati</h3>
-        <p class="kind">Android app — Nutrition — Offline-first</p>
-        <p>An Arabic-first calorie and protein tracker. You type what you ate the way you would say it — Egyptian dialect, mixed units, whole meals in one sentence — and it parses the sentence against a 17,100-food database with 72,000+ aliases, then logs calories and protein against your daily target. No account, no internet, no tracking: the database ships inside the app.</p>
-        <dl class="meta">
-          <div><dt>Role</dt><dd>Design, database, parser, Android build</dd></div>
-          <div><dt>Stack</dt><dd>Capacitor · TypeScript · SQLite</dd></div>
-          <div><dt>Result</dt><dd>Signed APK, 120/120 tests passing, ~1 ms search</dd></div>
-        </dl>
-        <div class="links">
-          <a href="https://github.com/DarkDevill1/Sa3rati" target="_blank" rel="noopener">Source on GitHub ↗</a>
-          <a href="https://saraty.ahmedd-hassanismael.workers.dev" target="_blank" rel="noopener">Web version ↗</a>
-        </div>
-      </div>
-      <div class="visual">
-        <div class="shots">
-          <figure>
-            <img id="sa3ratiShot" data-dark="https://raw.githubusercontent.com/DarkDevill1/Sa3rati/main/screenshots/today-dark.png" data-light="https://raw.githubusercontent.com/DarkDevill1/Sa3rati/main/screenshots/today-light.png" src="https://raw.githubusercontent.com/DarkDevill1/Sa3rati/main/screenshots/today-dark.png" alt="Sa3rati app in dark mode showing today's calories and protein rings with logged meals" loading="lazy" width="780" height="1688">
-            <figcaption><span>Fig. 01a — Day</span><span>1,276 kcal</span></figcaption>
-          </figure>
-          <figure>
-            <img src="https://raw.githubusercontent.com/DarkDevill1/Sa3rati/main/screenshots/weekly-report.png" alt="Sa3rati weekly report with daily calorie bars and averages" loading="lazy" width="780" height="1688">
-            <figcaption><span>Fig. 01b — Week</span><span>Sat–Fri</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </article>
+<section id="skills">
+  <div class="sec-head"><span class="no">§ 02</span><h2><em>Departments</em></h2><span class="folio smallcaps">Tools of<br>the Trade</span></div>
+  <div class="depts">
+    <div class="dept"><p class="smallcaps dept-no">Dept. A</p><h3>Software</h3><ul>
+      <li>Python <span>automation</span></li><li>TypeScript <span>apps</span></li><li>JavaScript <span>web</span></li><li>Capacitor <span>Android</span></li><li>SQLite <span>on-device data</span></li></ul></div>
+    <div class="dept red"><p class="smallcaps dept-no">Dept. B</p><h3>Vision</h3><ul>
+      <li>OpenCV <span>pipelines</span></li><li>Camera geometry <span>two-view</span></li><li>Stereo vision <span>block matching</span></li><li>Vision APIs <span>photo analysis</span></li><li>Canvas <span>image work</span></li></ul></div>
+    <div class="dept"><p class="smallcaps dept-no">Dept. C</p><h3>Hardware</h3><ul>
+      <li>ESP32 <span>firmware</span></li><li>Arduino <span>prototyping</span></li><li>DRV8825 <span>stepper drive</span></li><li>Encoders <span>feedback</span></li><li>PID <span>control loops</span></li></ul></div>
+  </div>
 
-    <article class="case">
-      <div class="idx"><b>02</b>2025—26</div>
-      <div>
-        <h3>4-Joint Robotic Arm</h3>
-        <p class="kind">Embedded systems — Motion control — University project</p>
-        <p>A four-axis arm driven by stepper motors under an ESP32. Each joint runs a DRV8825 driver with microstepping and acceleration ramps, while 600 pulse-per-revolution encoders report true position back to the controller. The control loop closes with PID and a homing routine, so the arm knows where it is — and can prove it.</p>
-        <dl class="meta">
-          <div><dt>Role</dt><dd>Control design, firmware, report &amp; presentation</dd></div>
-          <div><dt>Stack</dt><dd>ESP32 · DRV8825 · Quadrature encoders</dd></div>
-          <div><dt>Result</dt><dd>Closed-loop positioning, 0.15° encoder resolution</dd></div>
-        </dl>
-        <div class="links">
-          <a href="https://github.com/DarkDevill1/robotic-arm" target="_blank" rel="noopener">Project on GitHub ↗</a>
-        </div>
-      </div>
-      <div class="visual panel" aria-label="Robotic arm control loop schematic">
-        <p class="fig-title"><span>Fig. 02 — Control loop</span><span>Rev. PID</span></p>
-        <svg viewBox="0 0 340 236" fill="none" role="img" aria-label="Schematic: ESP32 sends step and direction signals to four DRV8825 drivers and stepper motors; encoders feed position back to the ESP32">
-          <defs>
-            <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M0 0 L8 4 L0 8 z" fill="#3ecf9f"/>
-            </marker>
-            <marker id="arrAmber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M0 0 L8 4 L0 8 z" fill="#d99a3d"/>
-            </marker>
-          </defs>
-          <!-- joint chain -->
-          <g stroke="#8b9284" stroke-width="5" stroke-linecap="square">
-            <path d="M52 66 L104 34"/>
-            <path d="M104 34 L158 52"/>
-            <path d="M158 52 L198 30"/>
-          </g>
-          <g fill="#0c100e" stroke="#ece9dd" stroke-width="1.5">
-            <circle cx="52" cy="66" r="9"/>
-            <circle cx="104" cy="34" r="8"/>
-            <circle cx="158" cy="52" r="7"/>
-            <circle cx="198" cy="30" r="6"/>
-          </g>
-          <g fill="#3ecf9f">
-            <circle cx="52" cy="66" r="2.5"/>
-            <circle cx="104" cy="34" r="2.5"/>
-            <circle cx="158" cy="52" r="2.5"/>
-            <circle cx="198" cy="30" r="2.5"/>
-          </g>
-          <path d="M34 78 H70" stroke="#8b9284" stroke-width="2"/>
-          <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#8b9284" letter-spacing="1">
-            <text x="30" y="94">J1</text>
-            <text x="98" y="20">J2</text>
-            <text x="152" y="72">J3</text>
-            <text x="196" y="16">J4</text>
-            <text x="232" y="44">4 AXES</text>
-            <text x="232" y="58">STEPPER ×4</text>
-          </g>
-          <!-- blocks -->
-          <g font-family="IBM Plex Mono, monospace">
-            <rect x="8" y="118" width="92" height="44" fill="#161d19" stroke="#3ecf9f" stroke-width="1.5"/>
-            <text x="54" y="137" font-size="12" fill="#ece9dd" text-anchor="middle">ESP32</text>
-            <text x="54" y="152" font-size="8.5" fill="#8b9284" text-anchor="middle" letter-spacing="1">PID · 100 HZ</text>
-
-            <rect x="140" y="118" width="92" height="44" fill="#161d19" stroke="#8b9284" stroke-width="1.5"/>
-            <text x="186" y="137" font-size="12" fill="#ece9dd" text-anchor="middle">DRV8825 ×4</text>
-            <text x="186" y="152" font-size="8.5" fill="#8b9284" text-anchor="middle" letter-spacing="1">1/16 MICROSTEP</text>
-
-            <rect x="262" y="118" width="70" height="44" fill="#161d19" stroke="#8b9284" stroke-width="1.5"/>
-            <text x="297" y="137" font-size="12" fill="#ece9dd" text-anchor="middle">MOTOR</text>
-            <text x="297" y="152" font-size="8.5" fill="#8b9284" text-anchor="middle" letter-spacing="1">JOINTS</text>
-
-            <rect x="140" y="192" width="92" height="34" fill="#161d19" stroke="#d99a3d" stroke-width="1.5"/>
-            <text x="186" y="207" font-size="11" fill="#ece9dd" text-anchor="middle">ENCODER ×4</text>
-            <text x="186" y="220" font-size="8.5" fill="#8b9284" text-anchor="middle" letter-spacing="1">600 P/R</text>
-          </g>
-          <!-- signal paths -->
-          <path d="M100 140 H134" stroke="#3ecf9f" stroke-width="1.5" marker-end="url(#arr)"/>
-          <path d="M232 140 H256" stroke="#3ecf9f" stroke-width="1.5" marker-end="url(#arr)"/>
-          <path d="M297 162 V209 H238" stroke="#d99a3d" stroke-width="1.5" marker-end="url(#arrAmber)"/>
-          <path d="M140 209 H54 V168" stroke="#d99a3d" stroke-width="1.5" marker-end="url(#arrAmber)"/>
-          <g font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#8b9284" letter-spacing="1">
-            <text x="104" y="132">STEP/DIR</text>
-            <text x="86" y="203">POSITION</text>
-            <text x="86" y="216">FEEDBACK</text>
-          </g>
-        </svg>
-        <ul style="margin-top:14px">
-          <li>Counts / rev <b>2,400</b></li>
-          <li>Resolution <span>0.15° per count</span></li>
-          <li>Control <span>PID + homing</span></li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="idx"><b>03</b>2026</div>
-      <div>
-        <h3>SpotYourFood</h3>
-        <p class="kind">Web app — Computer vision — AI</p>
-        <p>Point your camera at a meal. A vision model identifies the food, estimates portion weight, calories, and protein, and you confirm or adjust the grams before it lands in your day log — every number stays editable, nothing is a black box.</p>
-        <dl class="meta">
-          <div><dt>Role</dt><dd>Product, front end, AI integration</dd></div>
-          <div><dt>Stack</dt><dd>JavaScript · Gemini Vision · PWA</dd></div>
-          <div><dt>Result</dt><dd>Live on GitHub Pages, installable</dd></div>
-        </dl>
-        <div class="links">
-          <a href="https://darkdevill1.github.io/SpotYourFoodv1.1/" target="_blank" rel="noopener">Try the app ↗</a>
-          <a href="https://github.com/DarkDevill1/SpotYourFoodv1.1" target="_blank" rel="noopener">Source on GitHub ↗</a>
-        </div>
-      </div>
-      <div class="visual panel" aria-label="SpotYourFood analysis example">
-        <p class="fig-title"><span>Fig. 03 — Analysis</span><span>Photo → Log</span></p>
-        <div class="term">
-          <span class="p">$</span> <span class="in">analyze meal.jpg</span><br>
-          <span class="dim">detecting food ..........</span> <span class="ok">done</span><br>
-          <span class="in">grilled chicken</span> <span class="dim">150 g</span><br>
-          <span class="in">rice</span> <span class="dim">300 g</span><br>
-          <span class="p">→</span> <span class="ok">638 kcal · 55 g protein</span><br>
-          <span class="dim">grams editable before saving</span>
-        </div>
-        <ul style="margin-top:14px">
-          <li>Input <b>Meal photo</b></li>
-          <li>Review <span>Every number editable</span></li>
-          <li>Output <span>Day log entry</span></li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="idx"><b>04</b>2025</div>
-      <div>
-        <h3>Old Photo Restoration</h3>
-        <p class="kind">Web app — Image processing — On-device</p>
-        <p>Restores faded family photos in the browser: color correction, yellowing and scratch reduction, face sharpening, with a before/after slider. Everything runs on the device — photos are never uploaded anywhere.</p>
-        <dl class="meta">
-          <div><dt>Role</dt><dd>Design and image pipeline</dd></div>
-          <div><dt>Stack</dt><dd>JavaScript · Canvas · Client-side only</dd></div>
-          <div><dt>Result</dt><dd>Zero-server tool, instant download</dd></div>
-        </dl>
-        <div class="links">
-          <a href="https://github.com/DarkDevill1/old-photo-restoration" target="_blank" rel="noopener">Source on GitHub ↗</a>
-        </div>
-      </div>
-      <div class="visual panel" aria-label="Restoration pipeline">
-        <p class="fig-title"><span>Fig. 04 — Restore</span><span>On-device</span></p>
-        <ul>
-          <li>Fade <b>Corrected</b></li>
-          <li>Sepia cast <span>Removed</span></li>
-          <li>Scratches <span>Reduced</span></li>
-          <li>Faces <span>Sharpened</span></li>
-          <li>Uploads <span>None</span></li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="idx"><b>05</b>2026</div>
-      <div>
-        <h3>bclient.tech</h3>
-        <p class="kind">Website — Infrastructure — This page</p>
-        <p>The site you are reading: a single hand-built page on my own domain, served from Cloudflare's edge with custom email routing behind it. No page builder, no template — the same way I would build yours.</p>
-        <dl class="meta">
-          <div><dt>Role</dt><dd>Design, build, DNS, email setup</dd></div>
-          <div><dt>Stack</dt><dd>HTML/CSS · Cloudflare Workers · Email Routing</dd></div>
-          <div><dt>Result</dt><dd>Live domain + ahmed.hassan@bclient.tech</dd></div>
-        </dl>
-        <div class="links">
-          <a href="https://github.com/DarkDevill1/bclient-portfolio" target="_blank" rel="noopener">Source on GitHub ↗</a>
-        </div>
-      </div>
-      <div class="visual panel" aria-label="Site specification">
-        <p class="fig-title"><span>Fig. 05 — This site</span><span>Live</span></p>
-        <ul>
-          <li>Pages <b>1 file</b></li>
-          <li>Frameworks <span>None</span></li>
-          <li>Hosting <span>Cloudflare edge</span></li>
-          <li>Email <span>Custom domain</span></li>
-          <li>Load <span>Instant</span></li>
-        </ul>
-      </div>
-    </article>
-    <article class="case">
-      <div class="idx"><b>06</b>2026</div>
-      <div>
-        <h3>Mizan</h3>
-        <p class="kind">Web app — Finance — Offline-first</p>
-        <p>A private personal money manager that runs entirely in the browser: log an expense in under five seconds, track accounts and transfers, budgets with warnings, savings goals, recurring bills, and debts. Exact integer money math, so balances never drift — and your data never leaves the device.</p>
-        <dl class="meta">
-          <div><dt>Role</dt><dd>Product, design, front end</dd></div>
-          <div><dt>Stack</dt><dd>JavaScript · PWA · On-device storage</dd></div>
-          <div><dt>Result</dt><dd>Installable PWA, PIN lock, JSON backup</dd></div>
-        </dl>
-        <div class="links">
-          <a href="https://github.com/DarkDevill1/mizan" target="_blank" rel="noopener">Source on GitHub ↗</a>
-        </div>
-      </div>
-      <div class="visual panel" aria-label="Mizan features">
-        <p class="fig-title"><span>Fig. 06 — Money</span><span>Private</span></p>
-        <ul>
-          <li>Logging <b>Under 5 seconds</b></li>
-          <li>Accounts <span>Cash · bank · wallet</span></li>
-          <li>Budgets <span>Warnings + pace</span></li>
-          <li>Reports <span>SVG charts</span></li>
-          <li>Server <span>None</span></li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="idx"><b>07</b>2026</div>
-      <div>
-        <h3>IronGuide</h3>
-        <p class="kind">Web app — Fitness — Offline-first</p>
-        <p>A gym tracker and workout coach with a 347-exercise guided library, Strong-style set logging, routines and curated plans, a rest timer, personal-record tracking, and progress charts. Crash-proof active workouts, full English and Arabic RTL, and everything stored on-device.</p>
-        <dl class="meta">
-          <div><dt>Role</dt><dd>Product, design, front end</dd></div>
-          <div><dt>Stack</dt><dd>JavaScript · IndexedDB · PWA</dd></div>
-          <div><dt>Result</dt><dd>347 exercises, 8 plans, zero dependencies</dd></div>
-        </dl>
-        <div class="links">
-          <a href="https://github.com/DarkDevill1/ironguide" target="_blank" rel="noopener">Source on GitHub ↗</a>
-        </div>
-      </div>
-      <div class="visual panel" aria-label="IronGuide features">
-        <p class="fig-title"><span>Fig. 07 — Training</span><span>Offline</span></p>
-        <ul>
-          <li>Exercises <b>347 guided</b></li>
-          <li>Logging <span>Sets · supersets · RPE</span></li>
-          <li>Records <span>Automatic PRs</span></li>
-          <li>Timer <span>Rest + wake lock</span></li>
-          <li>Languages <span>English · Arabic RTL</span></li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="idx"><b>08</b>2026</div>
-      <div>
-        <h3>StudyPulse</h3>
-        <p class="kind">Web app — Education — Offline-first</p>
-        <p>An offline university study planner: courses and timetable, assignments and exams with live countdowns, an automatic study plan that reschedules missed sessions, a Pomodoro focus timer, SM-2 flashcards, Markdown notes, a GPA calculator, and an attendance tracker. Fully bilingual, English and Arabic.</p>
-        <dl class="meta">
-          <div><dt>Role</dt><dd>Product, design, front end</dd></div>
-          <div><dt>Stack</dt><dd>JavaScript · IndexedDB · PWA</dd></div>
-          <div><dt>Result</dt><dd>35/35 tests passing, installable</dd></div>
-        </dl>
-        <div class="links">
-          <a href="https://github.com/DarkDevill1/studypulse" target="_blank" rel="noopener">Source on GitHub ↗</a>
-        </div>
-      </div>
-      <div class="visual panel" aria-label="StudyPulse features">
-        <p class="fig-title"><span>Fig. 08 — Study</span><span>Bilingual</span></p>
-        <ul>
-          <li>Planner <b>Auto-rescheduling</b></li>
-          <li>Flashcards <span>SM-2 repetition</span></li>
-          <li>Timer <span>Pomodoro + wake lock</span></li>
-          <li>Attendance <span>Safe-to-miss advisor</span></li>
-          <li>Server <span>None</span></li>
-        </ul>
-      </div>
-    </article>
-  </section>
-
-  <section id="stack" style="padding-top:8px">
-    <div class="sec-head">
-      <span class="no">03</span>
-      <h2>Stack</h2>
-      <span class="note">Tools I actually<br>ship with</span>
-    </div>
-    <table class="stack">
-      <tr>
-        <th scope="row">Languages</th>
-        <td><b>Python</b><span class="sep">/</span><b>TypeScript</b><span class="sep">/</span><b>JavaScript</b><span class="sep">/</span><b>C/C++</b> for embedded</td>
-      </tr>
-      <tr>
-        <th scope="row">Platforms</th>
-        <td><b>Android</b> via Capacitor<span class="sep">/</span><b>ESP32</b><span class="sep">/</span><b>Arduino</b><span class="sep">/</span>Web (PWA)</td>
-      </tr>
-      <tr>
-        <th scope="row">Data &amp; vision</th>
-        <td><b>SQLite</b><span class="sep">/</span><b>OpenCV</b><span class="sep">/</span>Camera geometry &amp; stereo vision<span class="sep">/</span>AI vision APIs</td>
-      </tr>
-      <tr>
-        <th scope="row">Hardware</th>
-        <td>Stepper motors<span class="sep">/</span><b>DRV8825</b> drivers<span class="sep">/</span>Quadrature encoders<span class="sep">/</span>Sensors<span class="sep">/</span>PID control</td>
-      </tr>
-      <tr>
-        <th scope="row">Workflow</th>
-        <td><b>Git &amp; GitHub</b><span class="sep">/</span><b>Cloudflare</b> (Workers, DNS, email)<span class="sep">/</span>Automated tests</td>
-      </tr>
-    </table>
-  </section>
-
-  <section id="services" style="padding-top:8px">
-    <div class="sec-head">
-      <span class="no">04</span>
-      <h2>Services</h2>
-      <span class="note">Scoped before<br>we start</span>
-    </div>
-
-    <div class="svc">
-      <div class="svc-row">
-        <span class="no">S.01</span>
-        <h3>Landing page / business website</h3>
-        <div class="desc">
-          A page or full website for your shop, clinic, or company — built by hand, loaded instantly, and set up on your own domain with business email.
-          <ul>
-            <li>Services, photos, opening hours</li>
-            <li>WhatsApp &amp; call buttons</li>
-            <li>Custom domain + email setup</li>
-          </ul>
-        </div>
-        <div class="ask"><a href="mailto:ahmed.hassan@bclient.tech?subject=Website%20quote%20request">Request a quote →</a></div>
-      </div>
-      <div class="svc-row">
-        <span class="no">S.02</span>
-        <h3>Custom app — web, Android, or hardware</h3>
-        <div class="desc">
-          A booking system, a small store, a customer tracker, or a device with a microcontroller at its core. Built from scratch around how you actually work.
-          <ul>
-            <li>Android &amp; web apps with real databases</li>
-            <li>ESP32 / Arduino devices &amp; automation</li>
-            <li>Offline-first where it matters</li>
-          </ul>
-        </div>
-        <div class="ask"><a href="mailto:ahmed.hassan@bclient.tech?subject=App%20quote%20request">Request a quote →</a></div>
-      </div>
-      <div class="svc-row">
-        <span class="no">S.03</span>
-        <h3>AI tools &amp; social media</h3>
-        <div class="desc">
-          Posts, ad designs, and smart tools for your business — photo analysis, automatic replies — that make the work faster and cheaper.
-          <ul>
-            <li>Content &amp; ad creative</li>
-            <li>Photo / document analysis tools</li>
-            <li>Automation for repetitive work</li>
-          </ul>
-        </div>
-        <div class="ask"><a href="mailto:ahmed.hassan@bclient.tech?subject=AI%20tools%20quote%20request">Request a quote →</a></div>
-      </div>
-    </div>
-    <p class="svc-note">Every project is scoped in writing before it starts. You see a working version and approve it before final delivery.</p>
-
-    <div class="proc" style="margin-top:44px">
-      <div>
-        <p class="step-no">STEP 01</p>
-        <h3>We agree</h3>
-        <p>Send the idea. You get the scope, timeline, and a quote before anything starts.</p>
-      </div>
-      <div>
-        <p class="step-no">STEP 02</p>
-        <h3>I build, you review</h3>
-        <p>A working version you can open and test yourself, adjusted until it fits.</p>
-      </div>
-      <div>
-        <p class="step-no">STEP 03</p>
-        <h3>You receive it</h3>
-        <p>Live on your domain or device, with a simple guide and support after delivery.</p>
-      </div>
-    </div>
-  </section>
-
-</main>
+  <div class="svc">
+    <div><span class="no">S.01</span><h3>Websites</h3><p>Landing pages and business sites, hand-built, instant loading, on your domain with business email.</p></div>
+    <div><span class="no">S.02</span><h3>Custom Apps</h3><p>Android, web, or hardware at the core — booking, stores, trackers, ESP32 devices, built around how you work.</p></div>
+    <div><span class="no">S.03</span><h3>AI Tools</h3><p>Photo analysis and automation that make repetitive work faster — scoped in writing before anything starts.</p></div>
+  </div>
+</section>
+</div>
 
 <div class="contact" id="contact">
-  <div class="wrap">
-    <p class="eyebrow"><span class="dot"></span> 05 — Contact</p>
-    <h2>Have something<br>to <span class="grn">build?</span></h2>
-    <p>An app, a website, or a machine that needs a brain. Send the details and I will reply with the scope, timeline, and a quote — consultation is free.</p>
-    <a class="mail" href="mailto:ahmed.hassan@bclient.tech">ahmed.hassan@bclient.tech →</a>
-
-    <div class="foot">
-      <span>© 2026 Ahmed Hassan</span>
-      <span>
-        <a href="https://github.com/DarkDevill1" target="_blank" rel="noopener">GitHub</a>
-        &nbsp;·&nbsp;
-        <a href="https://bclient.tech">bclient.tech</a>
-      </span>
-    </div>
+  <div class="grid">
+    <p class="lbl smallcaps">§ 03 · Letters to the Editor — Consultation Free</p>
+    <h2><span class="l1">Have something</span><span class="l2">to build?</span></h2>
+    <p>An app, a website, or a machine that needs a brain. Send the details and scope and timeline come back in writing — agreed before the work starts, not after.</p>
+    <a class="mail" href="mailto:ahmed.hassan@bclient.tech">ahmed.hassan@bclient.tech</a>
+    <footer class="smallcaps"><span>© 2026 Ahmed Hassan</span><span><a href="https://github.com/DarkDevill1">GitHub</a> · <a href="https://bclient.tech">bclient.tech</a></span><span>Set in Fraunces &amp; Helvetica</span></footer>
   </div>
 </div>
 
 <script>
-(function(){
-  var root=document.documentElement;
-  var btn=document.getElementById('themeToggle');
-  var shot=document.getElementById('sa3ratiShot');
-  var meta=document.querySelector('meta[name="theme-color"]');
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // preload the alternate screenshot so the swap never flashes
-  if(shot){var pre=new Image();pre.src=shot.getAttribute('data-light');}
-  function sync(theme,delayShot){
-    btn.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');
-    btn.setAttribute('aria-pressed',theme==='light'?'true':'false');
-    if(meta)meta.setAttribute('content',theme==='dark'?'#0c100e':'#f4f1ea');
-    if(shot){var src=shot.getAttribute('data-'+theme);if(src&&shot.getAttribute('src')!==src){if(delayShot){window.setTimeout(function(){shot.setAttribute('src',src);},500);}else{shot.setAttribute('src',src);}}}
-  }
-  function apply(theme,delayShot){
-    root.setAttribute('data-theme',theme);
-    try{localStorage.setItem('ah-theme',theme);}catch(e){}
-    sync(theme,delayShot);
-  }
-  sync(root.getAttribute('data-theme')==='light'?'light':'dark');
-  // size the disc so its scaled diameter covers the viewport diagonal from the button
-  function sizeDisc(){
-    var r=btn.getBoundingClientRect();
-    var x=r.left+r.width/2, y=r.top+r.height/2;
-    var end=Math.hypot(Math.max(x,window.innerWidth-x),Math.max(y,window.innerHeight-y));
-    root.style.setProperty('--disc-scale',String(Math.ceil((end*2.8)/40)+2));
-  }
-  sizeDisc();
-  window.addEventListener('resize',sizeDisc);
-  // enable the disc transition only after first paint so initial theme does not animate
-  requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('disc-anim');});});
-  var busy=false;
-  btn.addEventListener('click',function(){
-    if(busy)return;
-    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
-    // video technique: flipping data-theme scales the dark disc up from the
-    // button to cover the screen (1000ms), or back down into it for light
-    busy=true;
-    sizeDisc();
-    // staged flip: disc moves first, content colours flip only once the
-    // disc mostly covers (to dark) or mostly reveals (to light) the page,
-    // so text never sits light-on-light or dark-on-dark mid-animation
-    root.setAttribute('data-disc',next);
-    sync(next,true);
-    try{localStorage.setItem('ah-theme',next);}catch(e){}
-    root.setAttribute('data-theme',next);
-    window.setTimeout(function(){busy=false;},1000);
-  });
-})();
+(function(){var root=document.documentElement,btn=document.getElementById('themeToggle');
+function sync(t){btn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');btn.setAttribute('aria-pressed',t==='light'?'true':'false');}
+sync(root.getAttribute('data-theme')==='light'?'light':'dark');
+function sizeDisc(){var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;var end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));root.style.setProperty('--disc-scale',String(Math.ceil((end*2.8)/40)+2));}
+sizeDisc();addEventListener('resize',sizeDisc);var busy=false;
+btn.addEventListener('click',function(){if(busy)return;var next=root.getAttribute('data-theme')==='light'?'dark':'light';busy=true;sizeDisc();root.setAttribute('data-disc',next);sync(next);try{localStorage.setItem('ah-theme',next);}catch(e){}root.setAttribute('data-theme',next);setTimeout(function(){busy=false;},1000);});})();
 </script>
 </body>
 </html>
