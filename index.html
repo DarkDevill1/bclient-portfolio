@@ -147,7 +147,7 @@ section{padding:84px 0 0}
 .dept .dept-no{color:var(--accent)}
 .dept h3{font-family:'Poppins','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:600;font-size:30px;margin:6px 0 16px}
 .dept ul{list-style:none}
-.dept li{padding:8px 0;border-top:1px dotted var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:18px}
+.dept li{padding:8px 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:18px}
 .dept li span{color:var(--soft);font-style:italic;text-align:right;font-size:15.5px}
 
 /* ---- services, as a ruled table ---- */
@@ -412,13 +412,23 @@ h1 .name-big{display:block;font-weight:800;font-size:clamp(48px,6.4vw,92px);lett
 }
 
 /* ===== Figma dev-portfolio blend + bug fixes (2026-12-16) ===== */
-/* Flash fix: theme change = @property colour melt ONLY. No disc overlay
-   sweeping behind the words, no per-element transitions restarting every
-   frame, no instant html-background flip, no colour-mix/backdrop repaint. */
-:root{transition:--bg 700ms ease-in-out,--bg2 700ms ease-in-out,--panel 700ms ease-in-out,--ink 700ms ease-in-out,--soft 700ms ease-in-out,--accent 700ms ease-in-out,--on-accent 700ms ease-in-out,--rule 700ms ease-in-out}
+/* Theme animation: expanding disc + colour melt, no word flashing.
+   Primary path (JS): View Transition snapshot of the new theme revealed by
+   a clip-path circle growing from the toggle — words are in the snapshot,
+   never repainted mid-flight. Fallback: .theme-disc (target bg colour,
+   clip-path circle from the toggle, behind the content) expanding in sync
+   with the @property melt below — same 900ms, same easing, per-element
+   transitions frozen so nothing restarts/flashes. */
+:root{transition:--bg 900ms ease-in-out,--bg2 900ms ease-in-out,--panel 900ms ease-in-out,--ink 900ms ease-in-out,--soft 900ms ease-in-out,--accent 900ms ease-in-out,--on-accent 900ms ease-in-out,--rule 900ms ease-in-out}
 html,html[data-theme="dark"],html[data-theme="light"]{background:var(--bg)}
-.theme-disc{display:none!important}
+.theme-disc{position:fixed;inset:0;top:0;right:0;width:auto;height:auto;border-radius:0;z-index:1;pointer-events:none;opacity:0;transform:none;transition:none;clip-path:circle(0px at 50% 50%);will-change:clip-path}
 html.theme-switching *,html.theme-switching *::before,html.theme-switching *::after{transition:none!important;animation:none!important}
+/* During a View Transition the vars must snap (snapshot = final theme);
+   the disc clip-path is the animation. */
+html.vt-switching{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
 .strip{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 [data-theme="light"] .strip{background:var(--bg)}
 .index a{transition:transform .18s ease,border-color .18s ease}
@@ -456,8 +466,6 @@ h1 .name-big{font-size:clamp(42px,4.9vw,74px);white-space:nowrap}
 /* Figma-template blend: badge, dotted deco, labelled sections, cards */
 .hero-badge{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:9px 18px;margin-bottom:26px;background:var(--panel)}
 .hero{position:relative}
-.hero::before{content:"";position:absolute;top:26px;right:-10px;width:190px;height:190px;pointer-events:none;opacity:.5;
- background-image:radial-gradient(var(--accent) 2px,transparent 2.4px);background-size:22px 22px}
 .game-wrap{position:relative;z-index:1}
 .pill-black{box-shadow:0 14px 34px rgba(0,0,0,.28)}
 .sec-label{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
@@ -472,7 +480,6 @@ h1 .name-big{font-size:clamp(42px,4.9vw,74px);white-space:nowrap}
 .dept.red{border-top:1px solid var(--rule)}
 .svc .no{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-size:14px;margin-bottom:16px}
 @media(max-width:640px){
- .hero::before{width:120px;height:120px;top:8px}
  .index a{padding:20px 18px;border-radius:16px}
  .index a:hover{transform:none}
  .dept{padding:22px}
@@ -616,12 +623,46 @@ h1 .name-big{font-size:clamp(42px,4.9vw,74px);white-space:nowrap}
 </div>
 
 <script>
-(function(){var root=document.documentElement,btn=document.getElementById('themeToggle');
+(function(){var root=document.documentElement,btn=document.getElementById('themeToggle'),disc=document.querySelector('.theme-disc');
+var DUR=900,BG={dark:'#0a4a44',light:'#eef7f3'};
 function sync(t){btn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');btn.setAttribute('aria-pressed',t==='light'?'true':'false');}
 sync(root.getAttribute('data-theme')==='light'?'light':'dark');
-function sizeDisc(){var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;var end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));root.style.setProperty('--disc-scale',String(Math.ceil((end*2.8)/40)+2));}
-sizeDisc();addEventListener('resize',sizeDisc);var busy=false;
-btn.addEventListener('click',function(){if(busy)return;var next=root.getAttribute('data-theme')==='light'?'dark':'light';busy=true;root.classList.add('theme-switching');sizeDisc();root.setAttribute('data-disc',next);sync(next);try{localStorage.setItem('ah-theme',next);}catch(e){}root.setAttribute('data-theme',next);setTimeout(function(){busy=false;root.classList.remove('theme-switching');},780);});})();
+var busy=false;
+btn.addEventListener('click',function(){
+  if(busy)return;busy=true;
+  var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+  var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  var endR=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  function apply(){root.setAttribute('data-theme',next);sync(next);try{localStorage.setItem('ah-theme',next);}catch(e){}}
+  function done(){busy=false;root.classList.remove('theme-switching','vt-switching');disc.style.opacity='0';}
+  /* Freeze per-element transitions/animations so words never repaint-flash. */
+  root.classList.add('theme-switching');
+  if(typeof document.startViewTransition==='function'){
+    /* Disc reveal: snapshot of new theme, clip-path circle from toggle.
+       Vars snap (vt-switching) so the snapshot is the final theme. */
+    root.classList.add('vt-switching');
+    var vt=document.startViewTransition(apply);
+    vt.ready.then(function(){
+      document.documentElement.animate(
+        {clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+endR+'px at '+x+'px '+y+'px)']},
+        {duration:DUR,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'});
+    }).catch(function(){});
+    vt.finished.then(done,done);
+    setTimeout(function(){if(busy)done();},DUR+400); /* safety */
+  }else{
+    /* Fallback disc: target-colour overlay behind content, clip-path circle
+       from toggle, expanding in sync with the 900ms @property melt. */
+    disc.style.background=BG[next];
+    disc.style.opacity='1';
+    disc.style.clipPath='circle(0px at '+x+'px '+y+'px)';
+    apply();
+    var anim=disc.animate(
+      {clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+endR+'px at '+x+'px '+y+'px)']},
+      {duration:DUR,easing:'ease-in-out',fill:'forwards'});
+    anim.finished.then(done,done);
+    setTimeout(function(){if(busy)done();},DUR+400);
+  }
+});})();
 </script>
 
 <script>
