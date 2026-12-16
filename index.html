@@ -37,11 +37,9 @@ a{color:inherit}
 @media(max-width:640px){.grid{padding:0 20px}}
 
 /* ---- masthead strip: Swiss grid, editorial rules ---- */
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-bottom:4px double var(--ink);padding:18px 0 14px}
-.strip span:nth-child(2),.strip span:nth-child(3){text-align:center}
-.strip span:last-child{text-align:right;padding-right:56px}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:24px;border-bottom:4px double var(--ink);padding:18px 56px 14px 0}
 .strip .red{color:var(--accent)}
-@media(max-width:760px){.strip{grid-template-columns:1fr 1fr}.strip span:nth-child(2),.strip span:nth-child(3){display:none}}
+
 
 /* ---- hero: Swiss scale, editorial voices ---- */
 .hero{padding:54px 0 0;position:relative}
@@ -96,10 +94,10 @@ h1 .red{color:var(--accent);-webkit-text-stroke:0}
 section{padding:72px 0 0}
 .sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:16px}
 .sec-head .no{grid-column:1/3;font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--accent)}
-.sec-head h2{grid-column:3/10;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:clamp(40px,6.5vw,84px);font-weight:800;line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
+.sec-head h2{grid-column:1/10;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:clamp(40px,6.5vw,84px);font-weight:800;line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
 .sec-head h2 em{font-family:'Fraunces',serif;font-style:italic;font-weight:900;text-transform:none;letter-spacing:-.01em}
 .sec-head .folio{grid-column:10/13;color:var(--soft);text-align:right;line-height:1.9}
-@media(max-width:760px){.sec-head .no{grid-column:1/13}.sec-head h2{grid-column:1/13}.sec-head .folio{display:none}}
+@media(max-width:760px){.sec-head h2{grid-column:1/13}.sec-head .folio{display:none}}
 
 /* ---- contents index: Swiss rows, serif names ---- */
 .index{list-style:none}
@@ -150,9 +148,9 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--accent)}
 
 /* ---- toggle + expanding disc (kept mechanism) ---- */
-.theme-disc{position:fixed;top:14px;right:max(16px,calc((100vw - 1240px)/2 + 32px));z-index:1;width:40px;height:40px;border-radius:50%;background:var(--disc);transform:scale(0);transform-origin:center;pointer-events:none;transition:transform 1000ms ease-in-out;will-change:transform}
+.theme-disc{position:fixed;top:7px;right:max(16px,calc((100vw - 1240px)/2 + 32px));z-index:1;width:40px;height:40px;border-radius:50%;background:var(--disc);transform:scale(0);transform-origin:center;pointer-events:none;transition:transform 1000ms ease-in-out;will-change:transform}
 [data-disc="dark"] .theme-disc{transform:scale(var(--disc-scale,90))}
-.theme-toggle{position:fixed;top:14px;right:max(16px,calc((100vw - 1240px)/2 + 32px));z-index:80;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:var(--accent);color:#f6f1e5;border:2px solid var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.34,1.56,.64,1);-webkit-tap-highlight-color:transparent}
+.theme-toggle{position:fixed;top:7px;right:max(16px,calc((100vw - 1240px)/2 + 32px));z-index:80;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:var(--accent);color:#f6f1e5;border:2px solid var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.34,1.56,.64,1);-webkit-tap-highlight-color:transparent}
 .theme-toggle:hover{transform:scale(1.08)}.theme-toggle:active{transform:scale(.93)}
 .theme-toggle svg{width:20px;height:20px;display:block;overflow:visible}
 .theme-toggle .icon-sun,.theme-toggle .icon-moon{transform-origin:center;transition:opacity .4s,transform .55s cubic-bezier(.34,1.4,.64,1)}
@@ -171,7 +169,7 @@ footer a:hover{color:var(--accent)}
 
 <div class="grid">
 <header class="strip smallcaps">
-  <span>Ahmed Hassan</span><span>Vol. I — No. 8</span><span class="red">Open to Projects</span><span>Portfolio · 2026</span>
+  <span>Ahmed Hassan</span><span class="red">Open to Projects</span>
 </header>
 
 <div class="hero">
@@ -216,7 +214,7 @@ footer a:hover{color:var(--accent)}
 
 <div class="grid">
 <section id="work">
-  <div class="sec-head"><span class="no">§ 01</span><h2><em>Contents</em></h2><span class="folio smallcaps">Selected Work<br>pp. 01–08</span></div>
+  <div class="sec-head"><h2><em>Contents</em></h2><span class="folio smallcaps">Selected Work<br>pp. 01–08</span></div>
   <ol class="index">
     <li><a href="https://github.com/DarkDevill1/Sa3rati"><span class="no">01</span><span class="name">Sa3rati <span class="arr">↗</span></span><span class="kind">Android<br>Nutrition</span><span class="desc">Type what you ate the way you would say it; a parser reads it against 17,100 foods and logs calories and protein. No internet permission at all.</span></a></li>
     <li><a href="https://github.com/DarkDevill1/robotic-arm"><span class="no">02</span><span class="name">The Four-Joint Arm <span class="arr">↗</span></span><span class="kind">Embedded<br>Motion</span><span class="desc">Steppers under an ESP32, DRV8825 drivers, 600 P/R encoders reporting true position. PID closes the loop; homing keeps it honest.</span></a></li>
@@ -230,7 +228,7 @@ footer a:hover{color:var(--accent)}
 </section>
 
 <section id="skills">
-  <div class="sec-head"><span class="no">§ 02</span><h2><em>Departments</em></h2><span class="folio smallcaps">Tools of<br>the Trade</span></div>
+  <div class="sec-head"><h2><em>Departments</em></h2><span class="folio smallcaps">Tools of<br>the Trade</span></div>
   <div class="depts">
     <div class="dept"><p class="smallcaps dept-no">Dept. A</p><h3>Software</h3><ul>
       <li>Python <span>automation</span></li><li>TypeScript <span>apps</span></li><li>JavaScript <span>web</span></li><li>Capacitor <span>Android</span></li><li>SQLite <span>on-device data</span></li></ul></div>
@@ -250,7 +248,7 @@ footer a:hover{color:var(--accent)}
 
 <div class="contact" id="contact">
   <div class="grid">
-    <p class="lbl smallcaps">§ 03 · Letters to the Editor — Consultation Free</p>
+    <p class="lbl smallcaps">Letters to the Editor — Consultation Free</p>
     <h2><span class="l1">Have something</span><span class="l2">to build?</span></h2>
     <p>An app, a website, or a machine that needs a brain. Send the details and scope and timeline come back in writing — agreed before the work starts, not after.</p>
     <a class="mail" href="mailto:ahmed.hassan@bclient.tech">ahmed.hassan@bclient.tech</a>
