@@ -491,6 +491,20 @@ h1 .name-big{font-size:clamp(42px,4.9vw,74px);white-space:nowrap}
 .blob-hint{position:absolute;bottom:6px;right:10px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);opacity:.75;pointer-events:none}
 @media(max-width:980px){.blob-wrap{min-height:380px}#blobCanvas{height:380px}}
 @media(max-width:640px){.blob-wrap{min-height:320px;margin-top:10px}#blobCanvas{height:320px}.blob-hint{right:2px}}
+
+/* ===== About fill in stats band (mockup) ===== */
+.hero-under .facts{grid-row:1/3}
+.hero-under .about-mini{grid-column:1/7;align-self:start;padding-top:4px}
+.about-mini p{font-size:19px;line-height:1.55;color:var(--soft);max-width:52ch}
+.about-mini p b{color:var(--ink);font-weight:700}
+.about-mini .learn-lbl{margin:22px 0 6px;color:var(--accent)}
+.about-mini .build-list{list-style:none}
+.about-mini .build-list li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15.5px;color:var(--soft)}
+.about-mini .build-list li:last-child{border-bottom:0}
+.about-mini .build-list b{color:var(--ink);font-weight:700;white-space:nowrap}
+.about-mini .build-list span{color:var(--accent);font-weight:700}
+@media(max-width:860px){.hero-under .about-mini{grid-column:1/13}.hero-under .facts{grid-row:auto}}
+@media(max-width:640px){.hero-under{grid-template-columns:1fr}.hero-under>*{grid-column:1/-1!important}.hero-under .facts{grid-row:auto}.hero-under .about-mini{grid-column:auto}.about-mini p{font-size:17.5px}.about-mini .chips li{font-size:13.5px;padding:8px 13px}}
 </style>
 </head>
 <body>
@@ -528,6 +542,15 @@ h1 .name-big{font-size:clamp(42px,4.9vw,74px);white-space:nowrap}
   </div>
   <div class="hero-under">
     <div class="byline smallcaps"><span>Vision &amp; Embedded</span><span>Source + Live Links</span></div>
+    <div class="about-mini">
+      <p>I build <b>practical software and hardware</b> — offline-first apps people use every day, and embedded systems that sense, move and close the loop.</p>
+      <p class="learn-lbl smallcaps">Principles</p>
+      <ul class="build-list">
+        <li><span>→</span><div><b>Offline-first</b> — works with no connection, anywhere.</div></li>
+        <li><span>→</span><div><b>Private by default</b> — your data stays on your device.</div></li>
+        <li><span>→</span><div><b>No accounts, no tracking</b> — open it and use it.</div></li>
+      </ul>
+    </div>
     <div class="facts">
       <div><b>17,100</b><span>Foods in <br>Sa3rati</span></div>
       <div><b>347</b><span>Exercises in <br>IronGuide</span></div>
