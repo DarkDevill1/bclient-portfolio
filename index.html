@@ -198,6 +198,76 @@ footer .mail-link svg{width:17px;height:17px;flex:none}
 [data-theme="dark"] .theme-toggle .icon-moon{opacity:0;transform:rotate(-100deg) scale(.4)}
 [data-theme="light"] .theme-toggle .icon-sun{opacity:0;transform:rotate(100deg) scale(.4)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- mobile optimisation ---- */
+@media(max-width:640px){
+ body{font-size:17px;line-height:1.65}
+ .grid{padding:0 20px}
+ .grid .grid{padding:0}
+ .strip{gap:12px;padding:10px 68px 10px 20px;flex-wrap:nowrap;white-space:nowrap;font-size:10px;letter-spacing:.12em}
+ .strip .open-projects{min-height:44px;display:inline-flex;align-items:center}
+ .theme-toggle,.theme-disc{width:44px;height:44px;top:6px;right:16px}
+ .hero{padding:36px 0 0}
+ .hero .kicker{margin-bottom:14px}
+ h1 .w1,h1 .w3{font-size:17.2vw}
+ h1 .w2{font-size:15.8vw;margin-left:8%;-webkit-text-stroke-width:1.8px}
+ .hero-under{margin-top:30px;padding-top:22px;gap:18px}
+ .hero-under .lede{font-size:20px;line-height:1.45}
+ .hero-under .byline{font-size:10px;letter-spacing:.12em;padding:10px 0}
+ .hero-under .facts{display:grid;grid-template-columns:1fr 1fr;border-top:0}
+ .hero-under .facts div{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 12px 14px 0;border-top:1px solid var(--ink)}
+ .hero-under .facts div:nth-child(even){padding-left:16px;border-left:1px solid var(--rule)}
+ .hero-under .facts b{font-size:30px}
+ .hero-under .facts span{text-align:left;font-size:10px;line-height:1.6}
+ .hero-actions{margin-top:26px}
+ .hero-actions a{flex:1;text-align:center;padding:15px 10px;min-height:52px;display:flex;align-items:center;justify-content:center}
+ .lead{padding:48px 0 0;gap:16px}
+ .lead h2{font-size:34px;margin-bottom:14px}
+ .lead p{font-size:18px!important}
+ .band{margin-top:44px;padding:12px 20px;white-space:normal;line-height:1.5}
+ .band span{margin-right:22px;font-size:15px}
+ .band span.it{font-size:17px}
+ section{padding:56px 0 0}
+ .sec-head{padding-bottom:12px}
+ .sec-head h2{font-size:40px}
+ .index a{grid-template-columns:36px 1fr;gap:5px 14px;padding:20px 4px;align-items:start}
+ .index .no{grid-column:1;grid-row:1/4;font-size:19px;padding-top:7px}
+ .index .name{grid-column:2;font-size:28px;line-height:1.08}
+ .index .kind{grid-column:2;font-size:10px;letter-spacing:.13em;line-height:1.5}
+ .index .kind br{display:none}
+ .index .desc{grid-column:2;font-size:15.5px;line-height:1.45}
+ .depts{gap:30px;margin-top:20px}
+ .dept{padding-top:16px}
+ .dept h3{font-size:26px;margin:4px 0 10px}
+ .dept li{padding:7px 0;font-size:17px}
+ .svc{margin-top:36px}
+ .svc>div{padding:20px}
+ .svc h3{font-size:21px;margin:8px 0 8px}
+ .svc p{font-size:15.5px}
+ .contact{margin-top:64px;padding:52px 0 0}
+ .contact .lbl{margin-bottom:16px}
+ .contact h2 .l1{font-size:13.2vw}
+ .contact h2 .l2{font-size:12.6vw;margin-left:4%}
+ .contact p{margin-top:20px;font-size:17px}
+ .contact-open{width:100%;min-height:54px;margin-top:28px}
+ footer{margin-top:48px;padding:18px 0 30px;flex-direction:column;align-items:flex-start;gap:10px}
+ footer .foot-links{justify-content:flex-start;gap:8px}
+ footer .mail-link{min-height:44px}
+ footer a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:380px){
+ .strip{font-size:9.5px;letter-spacing:.1em;gap:8px;padding-right:64px}
+ .hero-under .byline{font-size:9.5px}
+}
+
+@media(max-width:640px){
+ .hero-under,.lead,.sec-head,.depts{grid-template-columns:1fr}
+ .hero-under .lede,.hero-under .byline,.hero-under .facts,.lead article,.lead aside,.sec-head h2,.dept{grid-column:auto}
+ .band{margin-left:-20px;margin-right:-20px}
+ .contact{margin-left:-20px;margin-right:-20px}
+ .contact .grid{padding:0 20px}
+ footer{gap:4px}
+}
 </style>
 </head>
 <body>
@@ -218,10 +288,10 @@ footer .mail-link svg{width:17px;height:17px;flex:none}
     <p class="lede">Engineering student. <em>Offline apps</em> and <em>microcontroller systems</em> — eight public projects.</p>
     <div class="byline smallcaps"><span>Vision &amp; Embedded</span><span>Source + Live Links</span></div>
     <div class="facts">
-      <div><b>17,100</b><span>Foods in<br>Sa3rati</span></div>
-      <div><b>347</b><span>Exercises in<br>IronGuide</span></div>
-      <div><b>4</b><span>Joints, closed-loop<br>PID arm</span></div>
-      <div><b>8</b><span>Public projects<br>on GitHub</span></div>
+      <div><b>17,100</b><span>Foods in <br>Sa3rati</span></div>
+      <div><b>347</b><span>Exercises in <br>IronGuide</span></div>
+      <div><b>4</b><span>Joints, closed-loop <br>PID arm</span></div>
+      <div><b>8</b><span>Public projects <br>on GitHub</span></div>
     </div>
   </div>
   <div class="hero-actions">
@@ -243,14 +313,14 @@ footer .mail-link svg{width:17px;height:17px;flex:none}
 <section id="work">
   <div class="sec-head"><h2><em>Contents</em></h2></div>
   <ol class="index">
-    <li><a href="https://github.com/DarkDevill1/Sa3rati"><span class="no">01</span><span class="name">Sa3rati <span class="arr">↗</span></span><span class="kind">Android<br>Nutrition</span><span class="desc">Arabic calorie tracker, 17,100 foods, fully offline.</span></a></li>
-    <li><a href="https://github.com/DarkDevill1/robotic-arm"><span class="no">02</span><span class="name">The Four-Joint Arm <span class="arr">↗</span></span><span class="kind">Embedded<br>Motion</span><span class="desc">ESP32, steppers, encoders, PID control.</span></a></li>
-    <li><a href="https://darkdevill1.github.io/SpotYourFoodv1.1/"><span class="no">03</span><span class="name">SpotYourFood <span class="arr">↗</span></span><span class="kind">Web<br>Vision AI</span><span class="desc">Photo a meal, get calories and protein.</span></a></li>
-    <li><a href="https://darkdevill1.github.io/old-photo-restoration/"><span class="no">04</span><span class="name">Old Photo Restoration <span class="arr">↗</span></span><span class="kind">Web<br>Imaging</span><span class="desc">Restore old photos in the browser.</span></a></li>
-    <li><a href="https://github.com/DarkDevill1/bclient-portfolio"><span class="no">05</span><span class="name">bclient.tech <span class="arr">↗</span></span><span class="kind">Website<br>Infrastructure</span><span class="desc">This site. Hand-built, custom domain.</span></a></li>
-    <li><a href="https://darkdevill1.github.io/mizan/"><span class="no">06</span><span class="name">Mizan <span class="arr">↗</span></span><span class="kind">Web<br>Finance</span><span class="desc">Offline money manager, PIN lock.</span></a></li>
-    <li><a href="https://darkdevill1.github.io/ironguide/"><span class="no">07</span><span class="name">IronGuide <span class="arr">↗</span></span><span class="kind">Web<br>Fitness</span><span class="desc">347 exercises, Arabic + English, offline.</span></a></li>
-    <li><a href="https://darkdevill1.github.io/studypulse/"><span class="no">08</span><span class="name">StudyPulse <span class="arr">↗</span></span><span class="kind">Web<br>Education</span><span class="desc">Study planner, Pomodoro, flashcards.</span></a></li>
+    <li><a href="https://github.com/DarkDevill1/Sa3rati"><span class="no">01</span><span class="name">Sa3rati <span class="arr">↗</span></span><span class="kind">Android <br>Nutrition</span><span class="desc">Arabic calorie tracker, 17,100 foods, fully offline.</span></a></li>
+    <li><a href="https://github.com/DarkDevill1/robotic-arm"><span class="no">02</span><span class="name">The Four-Joint Arm <span class="arr">↗</span></span><span class="kind">Embedded <br>Motion</span><span class="desc">ESP32, steppers, encoders, PID control.</span></a></li>
+    <li><a href="https://darkdevill1.github.io/SpotYourFoodv1.1/"><span class="no">03</span><span class="name">SpotYourFood <span class="arr">↗</span></span><span class="kind">Web <br>Vision AI</span><span class="desc">Photo a meal, get calories and protein.</span></a></li>
+    <li><a href="https://darkdevill1.github.io/old-photo-restoration/"><span class="no">04</span><span class="name">Old Photo Restoration <span class="arr">↗</span></span><span class="kind">Web <br>Imaging</span><span class="desc">Restore old photos in the browser.</span></a></li>
+    <li><a href="https://github.com/DarkDevill1/bclient-portfolio"><span class="no">05</span><span class="name">bclient.tech <span class="arr">↗</span></span><span class="kind">Website <br>Infrastructure</span><span class="desc">This site. Hand-built, custom domain.</span></a></li>
+    <li><a href="https://darkdevill1.github.io/mizan/"><span class="no">06</span><span class="name">Mizan <span class="arr">↗</span></span><span class="kind">Web <br>Finance</span><span class="desc">Offline money manager, PIN lock.</span></a></li>
+    <li><a href="https://darkdevill1.github.io/ironguide/"><span class="no">07</span><span class="name">IronGuide <span class="arr">↗</span></span><span class="kind">Web <br>Fitness</span><span class="desc">347 exercises, Arabic + English, offline.</span></a></li>
+    <li><a href="https://darkdevill1.github.io/studypulse/"><span class="no">08</span><span class="name">StudyPulse <span class="arr">↗</span></span><span class="kind">Web <br>Education</span><span class="desc">Study planner, Pomodoro, flashcards.</span></a></li>
   </ol>
 </section>
 
