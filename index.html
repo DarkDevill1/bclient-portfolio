@@ -37,7 +37,9 @@ a{color:inherit}
 @media(max-width:640px){.grid{padding:0 20px}}
 
 /* ---- masthead strip: Swiss grid, editorial rules ---- */
-.strip{display:flex;justify-content:space-between;align-items:center;gap:24px;border-bottom:4px double var(--ink);padding:18px 56px 14px 0}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:24px;border-bottom:4px double var(--ink);padding:18px 88px 14px 32px;position:sticky;top:0;z-index:60;background:var(--bg);margin:0 -32px}
+@media(max-width:640px){.strip{margin:0 -20px;padding:16px 76px 12px 20px}}
+section,.contact{scroll-margin-top:84px}
 .strip .red{color:var(--accent)}
 
 
